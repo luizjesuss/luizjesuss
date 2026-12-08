@@ -6,7 +6,8 @@ import {money} from '../../lib/catalog';
 import {Brand} from '../../components/store/brand';
 import {paymentLabels, whatsappOrderIdUrl, whatsappOrderUrl, type PaymentPreference, type Receipt} from '../../lib/order-message';
 
-type Order = {id: string; status: string; total_cents: number; payment_method: string; payment_preference?: PaymentPreference};
+type Order = {id: string; status: string; total_cents: number; payment_method: string; payment_preference?: PaymentPreference;
+  details?: {items: {id: number; name?: string; size: string; color: string; quantity: number; unitCents?: number}[]; address: string} | null};
 
 function statusCopy(status: string) {
   switch (status) {
@@ -124,18 +125,18 @@ export default function Pedido() {
           </div>}
 
           <div className="order-details">
-            {receipt && <>
+            {(order.details || receipt) && <>
               <h2>Suas peças</h2>
-              <ul className="summary-items plain">{receipt.items.map((item, index) => <li key={item.id + '-' + item.size + '-' + item.color + '-' + index}>
+              <ul className="summary-items plain">{(order.details?.items || receipt?.items || []).map((item, index) => <li key={item.id + '-' + item.size + '-' + item.color + '-' + index}>
                 <span className="summary-name">{item.name || 'Peça'}<small>{item.quantity}× {item.size}, {item.color}</small></span>
                 {typeof item.unitCents === 'number' && <b>{money(item.unitCents * item.quantity)}</b>}
               </li>)}</ul>
-              <div className="order-row"><span>Entrega</span><span>{receipt.customer.street}, {receipt.customer.number}, {receipt.customer.neighborhood}, Manaus - AM</span></div>
+              <div className="order-row"><span>Entrega</span><span>{order.details?.address || (receipt ? `${receipt.customer.street}, ${receipt.customer.number}, ${receipt.customer.neighborhood}, Manaus - AM` : '')}</span></div>
             </>}
             <div className="order-row total"><span>Total do pedido</span><strong>{money(order.total_cents)}</strong></div>
           </div>
         </>}
-        <a className="btn btn-ghost btn-lg btn-block" href="/">Voltar à loja</a>
+        <div className="order-actions"><a className="btn btn-ghost btn-lg btn-block" href="/conta">Meus pedidos</a><a className="btn btn-text btn-block" href="/">Voltar à loja</a></div>
       </section>
     </div>
   </main>;

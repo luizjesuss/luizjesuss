@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useMemo, useState, type CSSProperties} from 'react';
-import {ArrowUpRight, Check, Minus, Plus, Search, ShoppingBag, X} from 'lucide-react';
+import {ArrowUpRight, Check, Minus, Plus, Search, ShoppingBag, UserRound, X} from 'lucide-react';
 import {products, optionsForProduct, validProductVariant, money, deliveryCents, type Product} from '../lib/catalog';
 import {readCart, saveCart} from '../lib/cart-storage';
 import {angleLabels, hasAngles} from '../lib/gallery';
@@ -132,11 +132,14 @@ export default function Home() {
           <a href="#como-comprar">Como comprar</a>
           <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
         </nav>
+        <div className="header-actions">
+        <a className="account-link" href="/conta" aria-label="Minha conta"><UserRound size={18} strokeWidth={1.8} aria-hidden="true"/><span>Minha conta</span></a>
         <button className="bag-button" onClick={() => setCartOpen(true)} aria-label={`Abrir sacola com ${count} ${count === 1 ? 'peça' : 'peças'}`}>
           <ShoppingBag size={18} strokeWidth={1.8} aria-hidden="true"/>
           <span className="bag-label">Sacola</span>
           <span className={'bag-count' + (count ? ' has-items' : '')}>{count}</span>
         </button>
+        </div>
       </div>
     </header>
 
@@ -218,6 +221,7 @@ export default function Home() {
         </div>
         <div className="footer-links">
           <a href="#colecao">Coleção</a>
+          <a href="/conta">Meus pedidos</a>
           <a href="/checkout">Minha sacola</a>
           <a href={instagram} target="_blank" rel="noopener noreferrer">@acli.fit <ArrowUpRight size={14} aria-hidden="true"/></a>
         </div>

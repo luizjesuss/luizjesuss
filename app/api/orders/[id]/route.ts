@@ -1,6 +1,7 @@
 import {env} from 'cloudflare:workers';
 import {applyPaymentResult,fetchMercadoPagoPayment,releaseUnpaidOrder,type PaymentResult} from '../../../../lib/server/mercado-pago';
 import {releaseExpiredWhatsAppOrders} from '../../../../lib/server/whatsapp-order';
+import {currentAccount} from '../../../../lib/server/accounts';
 export const runtime='edge';
 export async function GET(_request:Request,context:{params:Promise<{id:string}>}){
   const {id}=await context.params;
@@ -37,5 +38,13 @@ export async function GET(_request:Request,context:{params:Promise<{id:string}>}
   const pix=current.status==='aguardando_pagamento'&&pix_qr_code?{qrCode:pix_qr_code,qrCodeBase64:pix_qr_code_base64,ticketUrl:pix_ticket_url}:null;
   const threeDsInfo=current.status==='aguardando_pagamento'&&payment_status_detail==='pending_challenge'&&three_ds_url&&three_ds_creq
     ?{externalResourceURL:three_ds_url,creq:three_ds_creq}:null;
-  return Response.json({...publicOrder,paymentId:threeDsInfo?payment_id:null,statusDetail:payment_status_detail,threeDsInfo,pix},{headers:{'cache-control':'no-store'}});
+  // The signed-in owner also sees the pieces and the delivery address.
+  let details:unknown=null;
+  const account=await currentAccount(env.DB,_request);
+  if(account){
+    const own=await env.DB.prepare('SELECT items_json,street,address_number,neighborhood,complement FROM orders WHERE id=? AND account_id=?').bind(id,account.id)
+      .first<{items_json:string;street:string;address_number:string;neighborhood:string;complement:string}>();
+    if(own){let items:unknown[]=[];try{items=JSON.parse(own.items_json)}catch{}details={items,address:`${own.street}, ${own.address_number}${own.complement?', '+own.complement:''}, ${own.neighborhood}, Manaus - AM`}}
+  }
+  return Response.json({...publicOrder,details,paymentId:threeDsInfo?payment_id:null,statusDetail:payment_status_detail,threeDsInfo,pix},{headers:{'cache-control':'no-store'}});
 }

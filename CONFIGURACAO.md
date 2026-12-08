@@ -10,6 +10,16 @@
 
 O site não envia mensagens automaticamente pelo WhatsApp. Isso exigiria uma integração oficial da conta da loja com a API do WhatsApp Business.
 
+## Conta da cliente
+
+Em `/conta` a cliente cria uma conta com celular e senha e vê todos os pedidos dela, com a etapa atual, sem precisar perguntar pelo WhatsApp.
+
+- Pedidos feitos com a conta aberta entram nela automaticamente, e o checkout já vem com o endereço do último pedido.
+- Ao final de um pedido sem conta, a cliente pode criar a senha ali mesmo e o pedido entra na conta.
+- Pedidos antigos são adicionados com o código do pedido (as 8 primeiras letras e números, como `7F3A9C21`), desde que tenham sido feitos com o mesmo celular.
+- Em “Esqueci a senha”, a cliente cria uma nova senha informando o celular e o código de um pedido dela. Não é preciso a loja intervir.
+- As senhas ficam guardadas de forma cifrada (PBKDF2). Tentativas erradas em excesso bloqueiam o acesso por 15 minutos.
+
 ## Painel da loja
 
 Abra `/admin` no endereço do site e informe o código de acesso configurado como segredo `STORE_ADMIN_KEY` na hospedagem. O código não deve ficar no código-fonte nem ser divulgado a clientes.

@@ -7,6 +7,7 @@ import {aggregateLineItems} from '../../../lib/server/checkout-stock';
 import {getProduct,validProductVariant} from '../../../lib/server/products';
 import {releaseExpiredWhatsAppOrders} from '../../../lib/server/whatsapp-order';
 import {paymentLabels, type PaymentPreference} from '../../../lib/order-message';
+import {currentAccount} from '../../../lib/server/accounts';
 
 export const runtime='edge';
 type Item={id:number;size:string;color:string;quantity:number};
@@ -63,6 +64,8 @@ export async function POST(request:Request){
     const total=subtotal+deliveryCents;
     if(body.expectedTotalCents!==undefined&&body.expectedTotalCents!==total)
       return reply({error:'O preço mudou. Confira o novo total e confirme o pedido novamente.',code:'PRICE_CHANGED',totalCents:total},409);
+    // Orders placed while signed in go straight to the customer's account.
+    const account=await currentAccount(env.DB,request);
     const id=crypto.randomUUID();
     const reserved:Item[]=[];
     const reserve:D1PreparedStatement[]=[];
@@ -85,12 +88,12 @@ export async function POST(request:Request){
       .bind(normalizedPhone,c.name,c.email.toLowerCase(),c.cep.replace(/\D/g,''),c.street,c.number,c.neighborhood,c.complement,c.reference);
     const insert=env.DB.prepare(`INSERT INTO orders(id,customer_name,customer_phone,customer_phone_normalized,customer_email,
       postal_code,street,address_number,neighborhood,complement,address_reference,items_json,reserved_items_json,
-      client_request_id,request_fingerprint,subtotal_cents,delivery_cents,total_cents,payment_method,payment_preference,status,expires_at_ms)
-      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+      client_request_id,request_fingerprint,subtotal_cents,delivery_cents,total_cents,payment_method,payment_preference,status,expires_at_ms,account_id)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
       .bind(id,c.name,c.phone,normalizedPhone,c.email.toLowerCase(),c.cep.replace(/\D/g,''),c.street,c.number,
         c.neighborhood,c.complement,c.reference,JSON.stringify(items),JSON.stringify(reserved),body.clientRequestId,fingerprint,
         subtotal,deliveryCents,total,
-        'whatsapp',body.paymentPreference,'aguardando_confirmacao',expiresAt);
+        'whatsapp',body.paymentPreference,'aguardando_confirmacao',expiresAt,account?.id??null);
     // One D1 transaction keeps the order, customer and stock reservation in sync.
     // inventory CHECK(quantity >= 0) rejects a concurrent checkout for the last unit.
     await env.DB.batch([customer,insert,...reserve]);

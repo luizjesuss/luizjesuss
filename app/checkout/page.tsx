@@ -36,6 +36,11 @@ export default function Checkout() {
   const [priceChanged, setPriceChanged] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [account, setAccount] = useState<{name: string; phone: string} | null>(null);
+  const [accountPassword, setAccountPassword] = useState('');
+  const [accountBusy, setAccountBusy] = useState(false);
+  const [accountError, setAccountError] = useState('');
+  const [accountExists, setAccountExists] = useState(false);
   const creatingRef = useRef(false);
   const requestRef = useRef<{id: string; fingerprint: string} | null>(null);
 
@@ -57,6 +62,21 @@ export default function Checkout() {
       })
       .catch(() => {})
       .finally(() => { if (active) setCatalogLoading(false); });
+    // A signed-in customer gets the address of their last order filled in.
+    fetch('/api/conta', {cache: 'no-store'})
+      .then(response => response.json())
+      .then((result: unknown) => {
+        const data = result as {account?: {name: string; phone: string} | null; profile?: Partial<Customer> | null};
+        if (!active || !data.account) return;
+        setAccount(data.account);
+        const profile = data.profile;
+        setCustomer(current => {
+          if (current.name || current.phone) return current;
+          if (!profile) return {...current, name: data.account!.name, phone: data.account!.phone};
+          return {...current, ...Object.fromEntries(Object.entries(profile).map(([key, value]) => [key, value ?? '']))} as Customer;
+        });
+      })
+      .catch(() => {});
     fetch('/api/inventory')
       .then(response => response.json())
       .then((rows: unknown) => {
@@ -183,6 +203,26 @@ export default function Checkout() {
     }
   }
 
+  async function createAccount(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!receipt) return;
+    setAccountBusy(true); setAccountError('');
+    try {
+      const response = await fetch('/api/conta/cadastro', {
+        method: 'POST', headers: {'content-type': 'application/json'},
+        body: JSON.stringify({name: receipt.customer.name, phone: receipt.customer.phone, password: accountPassword, orderId: receipt.id}),
+      });
+      const result = await response.json() as {error?: string; code?: string};
+      if (result.code === 'ACCOUNT_EXISTS') { setAccountExists(true); return; }
+      if (!response.ok) throw new Error(result.error || 'Não foi possível criar a conta.');
+      setAccount({name: receipt.customer.name, phone: receipt.customer.phone});
+    } catch (problem) {
+      setAccountError(problem instanceof Error ? problem.message : 'Não foi possível criar a conta.');
+    } finally {
+      setAccountBusy(false);
+    }
+  }
+
   const itemName = (item: CartItem | ReceiptItem) => {
     const product = catalog.find(entry => entry.id === item.id);
     return 'name' in item && typeof item.name === 'string' && item.name ? item.name : product?.name || 'Peça';
@@ -210,7 +250,9 @@ export default function Checkout() {
           <div className="checkout-intro">
             <h1>Finalizar pedido</h1>
             <p>Revise as peças, informe onde receber e envie o pedido à vendedora pelo WhatsApp. O pagamento é combinado com ela.</p>
-            {lastOrderId && <a className="text-link" href={'/pedido?id=' + lastOrderId}>Acompanhar meu último pedido</a>}
+            {account ? <p className="checkout-account">Comprando como {account.name.split(' ')[0]}. O pedido fica salvo em <a className="text-link" href="/conta">Meus pedidos</a>.</p>
+              : <p className="checkout-account">Já tem conta? <a className="text-link" href="/conta">Entre para acompanhar seus pedidos</a></p>}
+            {lastOrderId && !account && <a className="text-link" href={'/pedido?id=' + lastOrderId}>Acompanhar meu último pedido</a>}
           </div>
           <ol className="stepper-track" aria-label="Etapas do pedido">
             {steps.map((label, index) => <li key={label} className={stepIndex > index ? 'is-done' : stepIndex === index ? 'is-current' : ''} aria-current={stepIndex === index ? 'step' : undefined}>
@@ -317,6 +359,17 @@ export default function Checkout() {
             {resultStatus === 'aguardando_confirmacao' && <a className="btn btn-whatsapp btn-lg btn-block" href={whatsappOrderUrl(receipt)} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} aria-hidden="true"/> Enviar pedido pelo WhatsApp</a>}
             <a className="btn btn-ghost btn-lg btn-block" href={'/pedido?id=' + receipt.id}>Acompanhar pedido</a>
           </div>
+          {account ? <p className="fine-print center">Este pedido já está em <a className="text-link" href="/conta">Meus pedidos</a>.</p>
+            : <div className="account-cta">
+              <h2>Acompanhe sem precisar do WhatsApp</h2>
+              <p>Crie uma senha e veja este e os próximos pedidos em Minha conta, com o celular {receipt.customer.phone}.</p>
+              {accountExists ? <p className="checkout-account">Você já tem conta com este celular. <a className="text-link" href="/conta">Entre</a> e adicione o pedido com o código {receipt.id.slice(0, 8).toUpperCase()}.</p>
+                : <form onSubmit={createAccount}>
+                  <label className="field"><span>Crie uma senha <em>mínimo de 6 caracteres</em></span><input type="password" autoComplete="new-password" value={accountPassword} onChange={event => setAccountPassword(event.target.value)}/></label>
+                  {accountError && <p className="form-error" role="alert">{accountError}</p>}
+                  <button className="btn btn-ghost btn-lg" disabled={accountBusy}>{accountBusy ? 'Criando conta…' : 'Criar conta'}</button>
+                </form>}
+            </div>}
           <p className="fine-print center">Pagamento escolhido: {paymentLabels[receipt.paymentPreference || 'combinar']}. Nenhum pagamento foi feito neste site.</p>
           <a className="text-link" href="/">Voltar à loja</a>
         </section>}
