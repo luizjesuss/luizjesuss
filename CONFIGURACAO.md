@@ -27,3 +27,16 @@ O checkout atual não cobra a cliente. As rotas do Mercado Pago permanecem no pr
 ## Origem dos dados
 
 Os produtos e preços iniciais foram montados a partir do catálogo e das mensagens da loja. A legging canelada premium (#29) tinha quantidades informadas por grupos P/M e G/GG; verifique o estoque atual antes de cadastrá-las. As fotos em três ângulos são apresentações ilustrativas, então a vendedora deve confirmar os detalhes das peças e atualizar o cadastro quando necessário.
+
+## Publicação na Cloudflare
+
+A loja está publicada na conta Cloudflare da Acli Fit como o Worker `acli-fit`, em https://acli-fit.acli-fit-loja.workers.dev, com o banco D1 `acli-fit-loja-db` e o bucket R2 `acli-fit-fotos` (os identificadores ficam em `deploy/cloudflare.json`).
+
+Para publicar uma nova versão:
+
+```sh
+npm run build
+CLOUDFLARE_API_TOKEN=<token da Cloudflare> npm run deploy:cloudflare
+```
+
+Use `npm run deploy:cloudflare -- --migrate` quando houver um arquivo novo em `drizzle/`. O código do painel fica no segredo `STORE_ADMIN_KEY` do Worker; para trocar, rode `npx wrangler secret put STORE_ADMIN_KEY --config dist/server/wrangler.json` depois do build. Nunca coloque o token da Cloudflare no código.

@@ -1,0 +1,6 @@
+{
+  "name": "acli-fit",
+  "account_id": "3d19a7ac71aaa4136a111676401067c4",
+  "d1": {"binding": "DB", "database_name": "acli-fit-loja-db", "database_id": "2fdba6a9-f92c-489f-8846-420dfd88d332"},
+  "r2": {"binding": "BUCKET", "bucket_name": "acli-fit-fotos"}
+}
