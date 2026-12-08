@@ -1,0 +1,17 @@
+import {integer,primaryKey,sqliteTable,text} from 'drizzle-orm/sqlite-core';
+import {sql} from 'drizzle-orm';
+export const orders=sqliteTable('orders',{
+  id:text('id').primaryKey(),createdAt:text('created_at').notNull().default(sql`CURRENT_TIMESTAMP`),customerName:text('customer_name').notNull(),customerPhone:text('customer_phone').notNull(),customerPhoneNormalized:text('customer_phone_normalized').notNull().default(''),customerEmail:text('customer_email').notNull(),postalCode:text('postal_code').notNull(),street:text('street').notNull(),addressNumber:text('address_number').notNull(),neighborhood:text('neighborhood').notNull(),complement:text('complement').notNull().default(''),addressReference:text('address_reference').notNull().default(''),itemsJson:text('items_json').notNull(),reservedItemsJson:text('reserved_items_json').notNull().default('[]'),clientRequestId:text('client_request_id').unique(),requestFingerprint:text('request_fingerprint'),subtotalCents:integer('subtotal_cents').notNull(),deliveryCents:integer('delivery_cents').notNull(),totalCents:integer('total_cents').notNull(),paymentMethod:text('payment_method').notNull(),paymentPreference:text('payment_preference').notNull().default('combinar'),status:text('status').notNull(),paymentId:text('payment_id'),preferenceId:text('preference_id'),paymentAttemptKey:text('payment_attempt_key'),paymentCheckedAtMs:integer('payment_checked_at_ms'),expiresAtMs:integer('expires_at_ms'),pixQrCode:text('pix_qr_code'),pixQrCodeBase64:text('pix_qr_code_base64'),pixTicketUrl:text('pix_ticket_url'),paymentStatusDetail:text('payment_status_detail'),threeDsUrl:text('three_ds_url'),threeDsCreq:text('three_ds_creq'),
+});
+export const inventory=sqliteTable('inventory',{
+  productId:integer('product_id').notNull(),size:text('size').notNull(),color:text('color').notNull(),quantity:integer('quantity').notNull(),
+},table=>[primaryKey({columns:[table.productId,table.size,table.color]})]);
+export const waitlist=sqliteTable('waitlist',{
+  id:text('id').primaryKey(),createdAt:text('created_at').notNull().default(sql`CURRENT_TIMESTAMP`),productId:integer('product_id').notNull(),size:text('size').notNull(),color:text('color').notNull(),customerPhone:text('customer_phone').notNull(),
+});
+export const customers=sqliteTable('customers',{
+  phone:text('phone').primaryKey(),name:text('name').notNull(),email:text('email').notNull().default(''),postalCode:text('postal_code').notNull().default(''),street:text('street').notNull().default(''),addressNumber:text('address_number').notNull().default(''),neighborhood:text('neighborhood').notNull().default(''),complement:text('complement').notNull().default(''),addressReference:text('address_reference').notNull().default(''),notes:text('notes').notNull().default(''),createdAt:text('created_at').notNull().default(sql`CURRENT_TIMESTAMP`),updatedAt:text('updated_at').notNull().default(sql`CURRENT_TIMESTAMP`),
+});
+export const productRecords=sqliteTable('product_records',{
+  id:integer('id').primaryKey(),name:text('name').notNull(),priceCents:integer('price_cents').notNull(),category:text('category').notNull(),detail:text('detail').notNull(),image:text('image').notNull(),optionsJson:text('options_json').notNull(),active:integer('active').notNull().default(1),createdAt:text('created_at').notNull().default(sql`CURRENT_TIMESTAMP`),updatedAt:text('updated_at').notNull().default(sql`CURRENT_TIMESTAMP`),
+});

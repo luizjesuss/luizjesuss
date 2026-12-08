@@ -1,0 +1,275 @@
+[
+  {
+    "id": 1,
+    "name": "Short duplo e top com bojo inspiração Adidas",
+    "price": 79.99,
+    "category": "conjuntos",
+    "detail": "Conjunto com short duplo e top com bojo.",
+    "image": "/images/produto-01-quadro.webp"
+  },
+  {
+    "id": 2,
+    "name": "Conjunto poliamida",
+    "price": 130,
+    "category": "conjuntos",
+    "detail": "Short com bolsos laterais e top com bolso nas costas. Alta compressão e zero transparência.",
+    "sizes": "M e G",
+    "colors": "M: marrom, preto, vinho, vermelho e azul. G: marrom e preto.",
+    "stock": "Quantidade por cor não informada.",
+    "image": "/images/produto-02-quadro.webp"
+  },
+  {
+    "id": 3,
+    "name": "Conjunto short corrida canelado",
+    "price": 139.9,
+    "category": "conjuntos",
+    "detail": "Top com bolso nas costas, short com bolsos laterais e alta compressão.",
+    "image": "/images/produto-03-quadro.webp"
+  },
+  {
+    "id": 4,
+    "name": "Conjunto Short Canelado Premium Importado",
+    "price": 129.99,
+    "category": "conjuntos",
+    "detail": "Conjunto de short e top canelado.",
+    "image": "/images/produto-04-quadro.webp"
+  },
+  {
+    "id": 5,
+    "name": "Legging + top com bojo removível",
+    "price": 159.9,
+    "category": "conjuntos",
+    "detail": "Poliamida com elastano e top com bojo removível.",
+    "image": "/images/produto-05-quadro.webp"
+  },
+  {
+    "id": 6,
+    "name": "Corta vento",
+    "price": 129.9,
+    "category": "casacos",
+    "detail": "Opções em verde e preto. Consulte tamanhos G e GG.",
+    "image": "/images/produto-06-quadro.webp"
+  },
+  {
+    "id": 7,
+    "name": "Jaqueta com e sem bolso",
+    "price": 129.9,
+    "category": "casacos",
+    "detail": "Com bolso: veste P. Sem bolso: veste P ou M.",
+    "image": "/images/produto-07-quadro.webp"
+  },
+  {
+    "id": 8,
+    "name": "Macacão fitness cinza",
+    "price": 129.9,
+    "category": "macacoes",
+    "detail": "Veste G. O item aparece sem nome no catálogo original.",
+    "image": "/images/produto-08-quadro.webp"
+  },
+  {
+    "id": 9,
+    "name": "Macacão canelado",
+    "price": 140,
+    "category": "macacoes",
+    "detail": "Manga curta, zíper frontal e recorte nas costas.",
+    "sizes": "P e M",
+    "colors": "Marrom fotografado; outras cores não informadas.",
+    "stock": "Quantidade não informada.",
+    "image": "/images/produto-09-quadro.webp"
+  },
+  {
+    "id": 10,
+    "name": "Macaquinho canelado com zíper",
+    "price": 90,
+    "category": "macaquinhos",
+    "detail": "Modelo sem mangas, gola e zíper frontal.",
+    "sizes": "M e G",
+    "colors": "Marrom fotografado; no G, somente preto.",
+    "stock": "Quantidade não informada.",
+    "image": "/images/produto-10-quadro.webp"
+  },
+  {
+    "id": 11,
+    "name": "Macacão de poliamida com elastano",
+    "price": 129.9,
+    "category": "macacoes",
+    "detail": "Veste P e M.",
+    "image": "/images/produto-11-quadro.webp"
+  },
+  {
+    "id": 12,
+    "name": "Macaquinho importado",
+    "price": 59.99,
+    "category": "macaquinhos",
+    "detail": "Cores variadas. Consulte as opções disponíveis.",
+    "image": "/images/produto-12-quadro.webp"
+  },
+  {
+    "id": 13,
+    "name": "Legging canelada importada",
+    "price": 79.9,
+    "category": "leggings",
+    "detail": "G: marrom, bege e azul. P/M: azul bebê, marinho, preto e lilás.",
+    "image": "/images/produto-13-quadro.webp"
+  },
+  {
+    "id": 14,
+    "name": "Short duplo inspiração Alô / On Running",
+    "price": 64.99,
+    "category": "shorts",
+    "detail": "Short duplo com bolso lateral.",
+    "image": "/images/produto-14-quadro.webp"
+  },
+  {
+    "id": 15,
+    "name": "Macacão canelado premium",
+    "price": 139.9,
+    "category": "macacoes",
+    "detail": "Macacão canelado premium.",
+    "image": "/images/produto-15-quadro.webp"
+  },
+  {
+    "id": 16,
+    "name": "Conjunto calça Fler",
+    "price": 159,
+    "category": "conjuntos",
+    "detail": "Cores divulgadas: roxo, bege e vermelho. Veste M e G.",
+    "image": "/images/produto-16-quadro.webp"
+  },
+  {
+    "id": 17,
+    "name": "Conjunto Leggings ALO",
+    "price": 159.9,
+    "category": "conjuntos",
+    "detail": "Poliamida com elastano.",
+    "image": "/images/produto-17-quadro.webp"
+  },
+  {
+    "id": 18,
+    "name": "Conjunto short + top",
+    "price": 129.9,
+    "category": "conjuntos",
+    "detail": "Canelado, com alta compressão, bolsos laterais e top com bojo removível.",
+    "image": "/images/produto-18-quadro.webp"
+  },
+  {
+    "id": 19,
+    "name": "Macaquinho importado canelado",
+    "price": 60,
+    "category": "macaquinhos",
+    "detail": "Modelo de alças largas e tecido canelado.",
+    "sizes": "P, M e G",
+    "colors": "P/M: preto, cinza e marrom. G: cinza, azul, preto e marrom mostrados na foto.",
+    "stock": "P/M: preto 3, cinza 3, marrom 1. Quantidade do G não informada.",
+    "image": "/images/produto-19-quadro.webp"
+  },
+  {
+    "id": 20,
+    "name": "Conjunto legging + top canelado",
+    "price": 149.9,
+    "category": "conjuntos",
+    "detail": "Veste M e G.",
+    "image": "/images/produto-20-quadro.webp"
+  },
+  {
+    "id": 21,
+    "name": "Colete com zíper e bolso",
+    "price": 79.9,
+    "category": "casacos",
+    "detail": "Anunciado como “Comete com bolso” no catálogo original.",
+    "image": "/images/produto-21-quadro.webp"
+  },
+  {
+    "id": 22,
+    "name": "Macaquinho com bojo removível",
+    "price": 79.9,
+    "category": "macaquinhos",
+    "detail": "Veste P e M.",
+    "image": "/images/produto-22-quadro.webp"
+  },
+  {
+    "id": 23,
+    "name": "Macacão Canelado Poliamida Premium",
+    "price": 139.9,
+    "category": "macacoes",
+    "detail": "Macacão canelado de poliamida premium.",
+    "image": "/images/produto-23-quadro.webp"
+  },
+  {
+    "id": 24,
+    "name": "Macacão de manga longa com zíper",
+    "price": 120,
+    "category": "macacoes",
+    "detail": "Modelo de manga longa com zíper frontal.",
+    "sizes": "P",
+    "colors": "Preto fotografado.",
+    "stock": "Quantidade não informada.",
+    "image": "/images/produto-24-quadro.webp"
+  },
+  {
+    "id": 25,
+    "name": "Macaquinho azul com vivo branco",
+    "price": 90,
+    "category": "macaquinhos",
+    "detail": "Modelo curto sem mangas, com acabamento branco.",
+    "sizes": "P e M",
+    "colors": "Azul fotografado.",
+    "stock": "Quantidade não informada.",
+    "image": "/images/produto-25-quadro.webp"
+  },
+  {
+    "id": 26,
+    "name": "Conjunto canelado azul",
+    "price": 129.9,
+    "category": "conjuntos",
+    "detail": "Top com bojo, short com bolsos laterais, gramatura 310 e zero transparência.",
+    "sizes": "M",
+    "colors": "Azul",
+    "stock": "Quantidade não informada.",
+    "image": "/images/produto-26-quadro.webp"
+  },
+  {
+    "id": 27,
+    "name": "Conjunto canelado com bolsos",
+    "price": 129.9,
+    "category": "conjuntos",
+    "detail": "Top com bojo removível e bolso nas costas; short com dois bolsos laterais. Gramatura 310 e zero transparência.",
+    "sizes": "M e G",
+    "colors": "Preto: M e G. Vinho: M.",
+    "stock": "Quantidade não informada.",
+    "image": "/images/produto-27-quadro.webp"
+  },
+  {
+    "id": 28,
+    "name": "Conjunto legging e top com friso",
+    "price": 159.99,
+    "category": "conjuntos",
+    "detail": "Poliamida gramatura 310, top com bojo removível e acabamento com friso.",
+    "sizes": "G confirmado",
+    "colors": "Preto e marrom café na imagem; confirmar disponibilidade.",
+    "stock": "Quantidade não confirmada.",
+    "image": "/images/produto-28-quadro.webp"
+  },
+  {
+    "id": 29,
+    "name": "Legging canelada premium",
+    "price": 89.99,
+    "category": "leggings",
+    "detail": "Legging canelada premium. A distribuição entre P/M e G/GG ainda será confirmada.",
+    "sizes": "P/M e G/GG agrupados",
+    "colors": "Preto, marrom, cinza, azul marinho e azul bebê conforme grupo.",
+    "stock": "G/GG: preto 2, marrom 1, cinza 1. P/M: azul marinho 1, azul bebê 1, preto 3.",
+    "image": "/images/produto-29-quadro.webp"
+  },
+  {
+    "id": 30,
+    "name": "Conjunto poliamida de cós alto",
+    "price": 129.9,
+    "category": "conjuntos",
+    "detail": "Top com bolso nas costas, short de cós alto e dois bolsos laterais. Gramatura 320 e zero transparência.",
+    "sizes": "M",
+    "colors": "Marrom e vermelho",
+    "stock": "Quantidade não informada.",
+    "image": "/images/produto-30-quadro.webp"
+  }
+]

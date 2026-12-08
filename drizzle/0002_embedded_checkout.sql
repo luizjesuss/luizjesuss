@@ -1,0 +1,13 @@
+ALTER TABLE orders ADD COLUMN customer_email TEXT NOT NULL DEFAULT '';
+ALTER TABLE orders ADD COLUMN postal_code TEXT NOT NULL DEFAULT '';
+ALTER TABLE orders ADD COLUMN address_reference TEXT NOT NULL DEFAULT '';
+ALTER TABLE orders ADD COLUMN payment_attempt_key TEXT;
+ALTER TABLE orders ADD COLUMN payment_checked_at_ms INTEGER;
+ALTER TABLE orders ADD COLUMN expires_at_ms INTEGER;
+ALTER TABLE orders ADD COLUMN pix_qr_code TEXT;
+ALTER TABLE orders ADD COLUMN pix_qr_code_base64 TEXT;
+ALTER TABLE orders ADD COLUMN pix_ticket_url TEXT;
+ALTER TABLE orders ADD COLUMN payment_status_detail TEXT;
+ALTER TABLE orders ADD COLUMN three_ds_url TEXT;
+ALTER TABLE orders ADD COLUMN three_ds_creq TEXT;
+CREATE INDEX IF NOT EXISTS orders_expiry_idx ON orders(status, expires_at_ms);
