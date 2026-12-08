@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import {useEffect, useRef, useState, type FormEvent} from 'react';
 import {ArrowLeft, Check, LoaderCircle, MapPin, MessageCircle, Minus, Plus, ShoppingBag, Truck, X} from 'lucide-react';
 import {ProductFrame} from '../../components/store/product-frame';
@@ -199,7 +198,7 @@ export default function Checkout() {
   return <div className="checkout-page">
     <header className="checkout-header">
       <div className="checkout-header-inner">
-        <Link className="checkout-back" href="/"><ArrowLeft size={16} aria-hidden="true"/> <span>Voltar à loja</span></Link>
+        <a className="checkout-back" href="/"><ArrowLeft size={16} aria-hidden="true"/> <span>Voltar à loja</span></a>
         <Brand/>
         <span className="checkout-secure"><Truck size={15} aria-hidden="true"/> <span>Entrega em Manaus</span></span>
       </div>
@@ -227,7 +226,7 @@ export default function Checkout() {
             <ShoppingBag size={40} strokeWidth={1.2} aria-hidden="true"/>
             <h3>Sua sacola está vazia</h3>
             <p>Escolha suas peças na coleção e volte aqui para finalizar.</p>
-            <Link className="btn btn-primary btn-lg" href="/#colecao">Ver a coleção</Link>
+            <a className="btn btn-primary btn-lg" href="/#colecao">Ver a coleção</a>
           </div> : <>
             <div className="ck-items">{cart.map((item, index) => {
               const product = catalog.find(entry => entry.id === item.id);
@@ -319,7 +318,7 @@ export default function Checkout() {
             <a className="btn btn-ghost btn-lg btn-block" href={'/pedido?id=' + receipt.id}>Acompanhar pedido</a>
           </div>
           <p className="fine-print center">Pagamento escolhido: {paymentLabels[receipt.paymentPreference || 'combinar']}. Nenhum pagamento foi feito neste site.</p>
-          <Link className="text-link" href="/">Voltar à loja</Link>
+          <a className="text-link" href="/">Voltar à loja</a>
         </section>}
       </div>
 

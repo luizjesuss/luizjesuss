@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import {useEffect, useState} from 'react';
 import {Check, LoaderCircle, MessageCircle, X} from 'lucide-react';
 import {money} from '../../lib/catalog';
@@ -136,7 +135,7 @@ export default function Pedido() {
             <div className="order-row total"><span>Total do pedido</span><strong>{money(order.total_cents)}</strong></div>
           </div>
         </>}
-        <Link className="btn btn-ghost btn-lg btn-block" href="/">Voltar à loja</Link>
+        <a className="btn btn-ghost btn-lg btn-block" href="/">Voltar à loja</a>
       </section>
     </div>
   </main>;
