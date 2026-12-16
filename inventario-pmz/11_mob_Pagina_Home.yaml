@@ -1,0 +1,802 @@
+Screens:
+  Pagina_Home:
+    Properties:
+      Fill: =RGBA(11, 17, 32, 1)
+      LoadingSpinnerColor: =RGBA(79, 140, 255, 1)
+      OnVisible: |-
+        =Set(varLoginStep, 1);
+        Set(VarLocacao, "");
+        Set(VarLocacaoFOR, "");
+        // paletes que este conferente fechou hoje (separação e sobras)
+        IfError(
+            ClearCollect(colHomHoje, Filter(InvPaletes, Usuario = Proper(Trim(varNomeUsuario)), DataHoraInicio >= Today())),
+            Clear(colHomHoje)
+        )
+    Children:
+      - homHeroImg:
+          Control: Image@2.2.3
+          Properties:
+            Height: =250
+            Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20640%20250'%20preserveAspectRatio%3D'none'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%231E3A8A'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%234B3BB8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D'M0%200H640V206%20Q640%20250%20596%20250%20H44%20Q0%20250%200%20206%20Z'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'575'%20cy%3D'18'%20r%3D'130'%20fill%3D'%23FFFFFF'%20fill-opacity%3D'0.08'%2F%3E%3Ccircle%20cx%3D'640'%20cy%3D'150'%20r%3D'80'%20fill%3D'%23FFFFFF'%20fill-opacity%3D'0.06'%2F%3E%3Cpath%20d%3D'M-20%20180%20Q%20160%20120%20330%20170%20T%20680%20150'%20stroke%3D'%23FFFFFF'%20stroke-opacity%3D'0.10'%20stroke-width%3D'2'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E"
+            ImagePosition: =ImagePosition.Fill
+            Width: =Parent.Width
+
+      - homAvatar:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(255, 255, 255, 0.2)
+            Height: =64
+            RadiusBottomLeft: =32
+            RadiusBottomRight: =32
+            RadiusTopLeft: =32
+            RadiusTopRight: =32
+            Width: =64
+            X: =24
+            Y: =34
+          Children:
+            - homAvatarTxt:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  Color: =Color.White
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =64
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =20
+                  Text: =Upper(Left(varNomeUsuario, 1) & Left(Last(Split(Trim(varNomeUsuario), " ")).Value, 1))
+                  Width: =64
+                  X: =0
+                  Y: =0
+
+      - homOla:
+          Control: Label@2.5.1
+          Properties:
+            Color: =Color.White
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =40
+            PaddingLeft: =0
+            PaddingRight: =0
+            Size: =26
+            Text: ="Olá, " & First(Split(Trim(varNomeUsuario), " ")).Value & "!"
+            Width: =440
+            X: =104
+            Y: =30
+
+      - homLoja:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(255, 255, 255, 0.82)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            PaddingLeft: =0
+            PaddingRight: =0
+            Size: =14
+            Text: ="Loja " & varLojaSelecionada.FILIAL & "  ·  " & Text(Today(), "dddd, dd/mm", "pt-BR")
+            Width: =440
+            X: =104
+            Y: =70
+
+      - homSair:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(255, 255, 255, 0.18)
+            Height: =56
+            RadiusBottomLeft: =19
+            RadiusBottomRight: =19
+            RadiusTopLeft: =19
+            RadiusTopRight: =19
+            Visible: =true
+            Width: =56
+            X: =560
+            Y: =38
+          Children:
+            - homSairIco:
+                Control: Image@2.2.3
+                Properties:
+                  Height: =26
+                  Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23FFFFFF'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M9%2021H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2h4'%2F%3E%3Cpath%20d%3D'M16%2017l5-5-5-5'%2F%3E%3Cpath%20d%3D'M21%2012H9'%2F%3E%3C%2Fsvg%3E"
+                  Visible: =true
+                  Width: =26
+                  X: =15
+                  Y: =15
+
+            - homSairBtn:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(0, 0, 0, 0)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Font: =Font.'Open Sans'
+                  Height: =56
+                  HoverFill: =RGBA(255, 255, 255, 0.08)
+                  OnSelect: =Navigate(Pagina_incial, ScreenTransition.Fade)
+                  PressedFill: =RGBA(255, 255, 255, 0.16)
+                  RadiusBottomLeft: =19
+                  RadiusBottomRight: =19
+                  RadiusTopLeft: =19
+                  RadiusTopRight: =19
+                  Text: =""
+                  Tooltip: ="Trocar conferente ou loja"
+                  Width: =56
+
+      - homHoje:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =RGBA(42, 55, 84, 1)
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(21, 29, 48, 1)
+            Height: =116
+            RadiusBottomLeft: =26
+            RadiusBottomRight: =26
+            RadiusTopLeft: =26
+            RadiusTopRight: =26
+            Width: =600
+            X: =20
+            Y: =134
+          Children:
+            - homHojeCap:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =22
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =12
+                  Text: ="SEU DIA"
+                  Width: =552
+                  X: =24
+                  Y: =14
+
+            - homHojePal:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(241, 245, 255, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =44
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =30
+                  Text: =CountRows(colHomHoje)
+                  Width: =180
+                  X: =24
+                  Y: =40
+
+            - homHojePalCap:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Normal
+                  Height: =22
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =13
+                  Text: =If(CountRows(colHomHoje) = 1, "palete fechado", "paletes fechados")
+                  Width: =180
+                  X: =24
+                  Y: =82
+
+            - homHojePec:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(241, 245, 255, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =44
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =30
+                  Text: =Sum(colHomHoje, QtdPecas)
+                  Width: =180
+                  X: =214
+                  Y: =40
+
+            - homHojePecCap:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Normal
+                  Height: =22
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =13
+                  Text: ="peças bipadas"
+                  Width: =180
+                  X: =214
+                  Y: =82
+
+            - homHojeUlt:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(241, 245, 255, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =44
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =30
+                  Text: =If(IsEmpty(colHomHoje), "--:--", Text(Max(colHomHoje, DataHoraFim), "hh:mm"))
+                  Width: =180
+                  X: =404
+                  Y: =40
+
+            - homHojeUltCap:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Normal
+                  Height: =22
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =13
+                  Text: ="último palete"
+                  Width: =180
+                  X: =404
+                  Y: =82
+
+      - homPergunta:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(241, 245, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            PaddingLeft: =0
+            PaddingRight: =0
+            Size: =19
+            Text: ="O que vamos fazer agora?"
+            Width: =592
+            X: =24
+            Y: =276
+
+      - homOpLoja:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =RGBA(42, 55, 84, 1)
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(21, 29, 48, 1)
+            Height: =128
+            RadiusBottomLeft: =26
+            RadiusBottomRight: =26
+            RadiusTopLeft: =26
+            RadiusTopRight: =26
+            Width: =600
+            X: =20
+            Y: =320
+          Children:
+            - homOpLojaIco:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(79, 140, 255, 0.16)
+                  Height: =84
+                  RadiusBottomLeft: =24
+                  RadiusBottomRight: =24
+                  RadiusTopLeft: =24
+                  RadiusTopRight: =24
+                  Width: =84
+                  X: =20
+                  Y: =22
+                Children:
+                  - homOpLojaIcoImg:
+                      Control: Image@2.2.3
+                      Properties:
+                        Height: =44
+                        Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%234F8CFF'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M4%2010v10h16V10'%2F%3E%3Cpath%20d%3D'M2.5%2010%205%204h14l2.5%206z'%2F%3E%3Cpath%20d%3D'M10%2020v-5h4v5'%2F%3E%3C%2Fsvg%3E"
+                        Width: =44
+                        X: =20
+                        Y: =20
+
+            - homOpLojaTit:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(241, 245, 255, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =32
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =20
+                  Text: ="Inventário Loja"
+                  Width: =300
+                  X: =124
+                  Y: =22
+
+            - homOpLojaDesc:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Normal
+                  Height: =48
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =13
+                  Text: ="Conte por locação e compare com o estoque do sistema."
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =400
+                  X: =124
+                  Y: =56
+
+            - homOpLojaSeta:
+                Control: Image@2.2.3
+                Properties:
+                  Height: =34
+                  Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2394A3C4'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M9%206l6%206-6%206'%2F%3E%3C%2Fsvg%3E"
+                  Visible: =true
+                  Width: =34
+                  X: =548
+                  Y: =46
+
+            - homOpLojaAndamento:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(79, 140, 255, 0.18)
+                  Height: =28
+                  RadiusBottomLeft: =14
+                  RadiusBottomRight: =14
+                  RadiusTopLeft: =14
+                  RadiusTopRight: =14
+                  Visible: =!IsEmpty(colInvLoja)
+                  Width: =128
+                  X: =400
+                  Y: =26
+                Children:
+                  - homOpLojaAndamentoTxt:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        Color: =RGBA(79, 140, 255, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =28
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =11
+                        Text: ="em andamento"
+                        Width: =128
+                        X: =0
+                        Y: =0
+
+            - homOpLojaBtn:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(0, 0, 0, 0)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Font: =Font.'Open Sans'
+                  Height: =128
+                  HoverFill: =RGBA(255, 255, 255, 0.04)
+                  OnSelect: =Set(TipoBip, "Loja"); Set(NID, Text(RandBetween(1, 9999), "0000")); Navigate(Pagina_inventario, ScreenTransition.Cover)
+                  PressedFill: =RGBA(79, 140, 255, 0.14)
+                  RadiusBottomLeft: =26
+                  RadiusBottomRight: =26
+                  RadiusTopLeft: =26
+                  RadiusTopRight: =26
+                  Text: =""
+                  Width: =600
+
+      - homOpCD:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =RGBA(42, 55, 84, 1)
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(21, 29, 48, 1)
+            Height: =128
+            RadiusBottomLeft: =26
+            RadiusBottomRight: =26
+            RadiusTopLeft: =26
+            RadiusTopRight: =26
+            Width: =600
+            X: =20
+            Y: =464
+          Children:
+            - homOpCDIco:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(139, 124, 246, 0.16)
+                  Height: =84
+                  RadiusBottomLeft: =24
+                  RadiusBottomRight: =24
+                  RadiusTopLeft: =24
+                  RadiusTopRight: =24
+                  Width: =84
+                  X: =20
+                  Y: =22
+                Children:
+                  - homOpCDIcoImg:
+                      Control: Image@2.2.3
+                      Properties:
+                        Height: =44
+                        Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%238B7CF6'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M3%2021V9l9-6%209%206v12'%2F%3E%3Cpath%20d%3D'M7%2021v-8h10v8'%2F%3E%3Cpath%20d%3D'M7%2017h10'%2F%3E%3C%2Fsvg%3E"
+                        Width: =44
+                        X: =20
+                        Y: =20
+
+            - homOpCDTit:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(241, 245, 255, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =32
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =20
+                  Text: ="Inventário CD"
+                  Width: =300
+                  X: =124
+                  Y: =22
+
+            - homOpCDDesc:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Normal
+                  Height: =48
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =13
+                  Text: ="Contagem no CD por locação, com bipagem do código de barras."
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =400
+                  X: =124
+                  Y: =56
+
+            - homOpCDSeta:
+                Control: Image@2.2.3
+                Properties:
+                  Height: =34
+                  Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2394A3C4'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M9%206l6%206-6%206'%2F%3E%3C%2Fsvg%3E"
+                  Visible: =true
+                  Width: =34
+                  X: =548
+                  Y: =46
+
+            - homOpCDAndamento:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(139, 124, 246, 0.18)
+                  Height: =28
+                  RadiusBottomLeft: =14
+                  RadiusBottomRight: =14
+                  RadiusTopLeft: =14
+                  RadiusTopRight: =14
+                  Visible: =!IsEmpty(colInvCD)
+                  Width: =128
+                  X: =400
+                  Y: =26
+                Children:
+                  - homOpCDAndamentoTxt:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        Color: =RGBA(139, 124, 246, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =28
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =11
+                        Text: ="em andamento"
+                        Width: =128
+                        X: =0
+                        Y: =0
+
+            - homOpCDBtn:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(0, 0, 0, 0)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Font: =Font.'Open Sans'
+                  Height: =128
+                  HoverFill: =RGBA(255, 255, 255, 0.04)
+                  OnSelect: =Set(TipoBip, "CD"); Set(NID, Text(RandBetween(1, 9999), "0000")); Navigate(Pagina_inventario_CD, ScreenTransition.Cover)
+                  PressedFill: =RGBA(139, 124, 246, 0.14)
+                  RadiusBottomLeft: =26
+                  RadiusBottomRight: =26
+                  RadiusTopLeft: =26
+                  RadiusTopRight: =26
+                  Text: =""
+                  Width: =600
+
+      - homOpSep:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =RGBA(42, 55, 84, 1)
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(21, 29, 48, 1)
+            Height: =128
+            RadiusBottomLeft: =26
+            RadiusBottomRight: =26
+            RadiusTopLeft: =26
+            RadiusTopRight: =26
+            Width: =600
+            X: =20
+            Y: =608
+          Children:
+            - homOpSepIco:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(242, 84, 91, 0.16)
+                  Height: =84
+                  RadiusBottomLeft: =24
+                  RadiusBottomRight: =24
+                  RadiusTopLeft: =24
+                  RadiusTopRight: =24
+                  Width: =84
+                  X: =20
+                  Y: =22
+                Children:
+                  - homOpSepIcoImg:
+                      Control: Image@2.2.3
+                      Properties:
+                        Height: =44
+                        Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23F2545B'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M21%208%2012%203%203%208v8l9%205%209-5V8z'%2F%3E%3Cpath%20d%3D'M3%208l9%205%209-5'%2F%3E%3Cpath%20d%3D'M12%2013v8'%2F%3E%3C%2Fsvg%3E"
+                        Width: =44
+                        X: =20
+                        Y: =20
+
+            - homOpSepTit:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(241, 245, 255, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =32
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =20
+                  Text: ="Separação CD"
+                  Width: =300
+                  X: =124
+                  Y: =22
+
+            - homOpSepDesc:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Normal
+                  Height: =48
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =13
+                  Text: ="Bipe o palete e os produtos separados. Vai para a gestão."
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =400
+                  X: =124
+                  Y: =56
+
+            - homOpSepSeta:
+                Control: Image@2.2.3
+                Properties:
+                  Height: =34
+                  Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2394A3C4'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M9%206l6%206-6%206'%2F%3E%3C%2Fsvg%3E"
+                  Visible: =true
+                  Width: =34
+                  X: =548
+                  Y: =46
+
+            - homOpSepAndamento:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(242, 84, 91, 0.18)
+                  Height: =28
+                  RadiusBottomLeft: =14
+                  RadiusBottomRight: =14
+                  RadiusTopLeft: =14
+                  RadiusTopRight: =14
+                  Visible: =!IsEmpty(colSeparacao)
+                  Width: =128
+                  X: =400
+                  Y: =26
+                Children:
+                  - homOpSepAndamentoTxt:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        Color: =RGBA(242, 84, 91, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =28
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =11
+                        Text: ="em andamento"
+                        Width: =128
+                        X: =0
+                        Y: =0
+
+            - homOpSepBtn:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(0, 0, 0, 0)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Font: =Font.'Open Sans'
+                  Height: =128
+                  HoverFill: =RGBA(255, 255, 255, 0.04)
+                  OnSelect: =Set(TipoBip, "CD"); Set(NID, Text(RandBetween(1, 9999), "0000")); Navigate('Pagina Separacao CD', ScreenTransition.Cover)
+                  PressedFill: =RGBA(242, 84, 91, 0.14)
+                  RadiusBottomLeft: =26
+                  RadiusBottomRight: =26
+                  RadiusTopLeft: =26
+                  RadiusTopRight: =26
+                  Text: =""
+                  Width: =600
+
+      - homOpSob:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =RGBA(42, 55, 84, 1)
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(21, 29, 48, 1)
+            Height: =128
+            RadiusBottomLeft: =26
+            RadiusBottomRight: =26
+            RadiusTopLeft: =26
+            RadiusTopRight: =26
+            Width: =600
+            X: =20
+            Y: =752
+          Children:
+            - homOpSobIco:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(245, 165, 36, 0.16)
+                  Height: =84
+                  RadiusBottomLeft: =24
+                  RadiusBottomRight: =24
+                  RadiusTopLeft: =24
+                  RadiusTopRight: =24
+                  Width: =84
+                  X: =20
+                  Y: =22
+                Children:
+                  - homOpSobIcoImg:
+                      Control: Image@2.2.3
+                      Properties:
+                        Height: =44
+                        Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23F5A524'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%202%202%207l10%205%2010-5z'%2F%3E%3Cpath%20d%3D'M2%2012l10%205%2010-5'%2F%3E%3Cpath%20d%3D'M2%2017l10%205%2010-5'%2F%3E%3C%2Fsvg%3E"
+                        Width: =44
+                        X: =20
+                        Y: =20
+
+            - homOpSobTit:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(241, 245, 255, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =32
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =20
+                  Text: ="Caixotes de sobra"
+                  Width: =300
+                  X: =124
+                  Y: =22
+
+            - homOpSobDesc:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Normal
+                  Height: =48
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =13
+                  Text: ="Novo caixote com número automático e bipagem das peças."
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =400
+                  X: =124
+                  Y: =56
+
+            - homOpSobSeta:
+                Control: Image@2.2.3
+                Properties:
+                  Height: =34
+                  Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2394A3C4'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M9%206l6%206-6%206'%2F%3E%3C%2Fsvg%3E"
+                  Visible: =true
+                  Width: =34
+                  X: =548
+                  Y: =46
+
+            - homOpSobNovo:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(245, 165, 36, 1)
+                  Height: =34
+                  RadiusBottomLeft: =17
+                  RadiusBottomRight: =17
+                  RadiusTopLeft: =17
+                  RadiusTopRight: =17
+                  Width: =76
+                  X: =340
+                  Y: =24
+                Children:
+                  - homOpSobNovoTxt:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        Color: =RGBA(28, 18, 2, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =34
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =13
+                        Text: ="NOVO"
+                        Width: =76
+                        X: =0
+                        Y: =0
+
+            - homOpSobBtn:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(0, 0, 0, 0)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Font: =Font.'Open Sans'
+                  Height: =128
+                  HoverFill: =RGBA(255, 255, 255, 0.04)
+                  OnSelect: =Set(TipoBip, "CD"); Navigate(Pagina_Sobras_Palete, ScreenTransition.Cover)
+                  PressedFill: =RGBA(245, 165, 36, 0.14)
+                  RadiusBottomLeft: =26
+                  RadiusBottomRight: =26
+                  RadiusTopLeft: =26
+                  RadiusTopRight: =26
+                  Text: =""
+                  Width: =600
+
+      - homLogo:
+          Control: Image@2.2.3
+          Properties:
+            Height: =40
+            Image: |-
+              ='Logo OPERACOES - BRANCO'
+            Width: =300
+            X: =170
+            Y: =Parent.Height - 76

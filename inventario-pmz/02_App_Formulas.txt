@@ -1,0 +1,172 @@
+=====================================================================
+ APP DE BIPAGEM (celular) - App > Formulas
+ Acrescentar esta linha às fórmulas que já existem.
+=====================================================================
+
+--- Studio em português (pt-BR) ---
+sepEnviarEmail = true;;
+
+--- Studio em inglês (en-US) ---
+sepEnviarEmail = true;
+
+(true = continua mandando o e-mail com a planilha do palete, como hoje.
+ Quando a equipe estiver usando o app de gestão, troque para false.)
+
+
+=====================================================================
+ APP DE GESTÃO (desktop) - App > Formulas
+ Visual do "Painel PMZ" (mesmo padrão do painel de Acuracidade):
+ menu lateral azul-marinho, fundo claro em degradê, cards brancos.
+ Cole UM dos blocos abaixo, conforme o idioma do Studio.
+=====================================================================
+
+--- Studio em português (pt-BR) ---
+
+gCorPrimaria = ColorValue("#1F3A7A");;
+gCorDestaque = ColorValue("#3B7BEA");;
+gCorFundo = ColorValue("#EEF2F8");;
+gCorCampo = ColorValue("#F3F6FB");;
+gCorTexto = ColorValue("#14213D");;
+gCorRotulo = ColorValue("#3A4459");;
+gCorTextoSec = ColorValue("#5B6478");;
+gCorBorda = ColorValue("#E3E8F0");;
+gCorMenuTexto = ColorValue("#C3CEE8");;
+gCorMenuSecao = ColorValue("#7F93C2");;
+gCorOK = ColorValue("#2E9E6A");;
+gCorOKClaro = ColorValue("#DDF3E8");;
+gCorAlerta = ColorValue("#E07B2E");;
+gCorAlertaClaro = ColorValue("#FDEBDD");;
+gCorErro = ColorValue("#C9463D");;
+gCorErroClaro = ColorValue("#F9E1DF");;
+gCorInfo = ColorValue("#3B7BEA");;
+gCorInfoClaro = ColorValue("#E3EDFD");;
+
+gProcessos = Table(
+    {Codigo: ""; Nome: "Todos os processos"};
+    {Codigo: "SEPARACAO_CD"; Nome: "Separação CD"};
+    {Codigo: "SOBRA_CD"; Nome: "Caixotes de sobra"};
+    {Codigo: "INVENTARIO_CD"; Nome: "Inventário CD"};
+    {Codigo: "INVENTARIO_LOJA"; Nome: "Inventário Loja"}
+);;
+
+// Etapas do caixote, situação do item e opções da apuração
+gEtapas = Table(
+    {Codigo: "LISTADO"; Nome: "A apurar"; Ordem: 1; Cor: ColorValue("#3B7BEA")};
+    {Codigo: "EM_APURACAO"; Nome: "Em apuração"; Ordem: 2; Cor: ColorValue("#E07B2E")};
+    {Codigo: "APURADO"; Nome: "Fazer notas"; Ordem: 3; Cor: ColorValue("#7C5CE0")};
+    {Codigo: "EM_ARRUMACAO"; Nome: "A enviar"; Ordem: 4; Cor: ColorValue("#0E8FA8")};
+    {Codigo: "ARRUMADO"; Nome: "Enviado"; Ordem: 5; Cor: ColorValue("#2E9E6A")}
+);;
+
+gStatusItem = Table(
+    {Codigo: "LISTADO"; Nome: "A apurar"; Cor: ColorValue("#3B7BEA")};
+    {Codigo: "APURADO"; Nome: "Fazer nota"; Cor: ColorValue("#7C5CE0")};
+    {Codigo: "LANCADO"; Nome: "A enviar"; Cor: ColorValue("#0E8FA8")};
+    {Codigo: "ARRUMADO"; Nome: "Enviado"; Cor: ColorValue("#2E9E6A")};
+    {Codigo: "NAO_LOCALIZADO"; Nome: "Não achado"; Cor: ColorValue("#C9463D")};
+    {Codigo: "CANCELADO"; Nome: "Duplicado"; Cor: ColorValue("#5B6478")}
+);;
+
+gErros = Table(
+    {Codigo: "ERRO_CD"; Nome: "Erro CD"};
+    {Codigo: "SOBRA_PROCEDENTE"; Nome: "Sobra procedente"};
+    {Codigo: "ERRO_TERCEIRIZADA"; Nome: "Erro terceirizada"}
+);;
+
+gSolucoes = Table(
+    {Codigo: "EMITIR"; Nome: "Emitir nota"};
+    {Codigo: "OP40"; Nome: "OP.40"};
+    {Codigo: "LOJA"; Nome: "Ajustar com loja"};
+    {Codigo: "DUPLICADO"; Nome: "Duplicado"}
+);;
+gUsuario = User().FullName;;
+
+gImgFundo = "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='none'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#F5F7FB'/><stop offset='1' stop-color='#E8EDF5'/></linearGradient><radialGradient id='g' cx='0.95' cy='0' r='0.6'><stop offset='0' stop-color='#D2DDF2' stop-opacity='0.9'/><stop offset='1' stop-color='#D2DDF2' stop-opacity='0'/></radialGradient></defs><rect width='1600' height='900' fill='url(#b)'/><rect width='1600' height='900' fill='url(#g)'/></svg>");;
+
+gImgMenu = "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 228 900' preserveAspectRatio='none'><defs><linearGradient id='s' x1='0' y1='0' x2='0.35' y2='1'><stop offset='0' stop-color='#1B336E'/><stop offset='1' stop-color='#0F1D42'/></linearGradient></defs><rect width='228' height='900' fill='url(#s)'/><circle cx='228' cy='860' r='150' fill='#FFFFFF' fill-opacity='0.03'/></svg>");;
+
+gImgLogo = "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B9BFF'/><stop offset='1' stop-color='#2457D6'/></linearGradient></defs><rect width='48' height='48' rx='14' fill='url(#g)'/><g transform='translate(12 12)' fill='none' stroke='#FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 8 12 3 3 8v8l9 5 9-5V8z'/><path d='M3 8l9 5 9-5'/><path d='M12 13v8'/></g></svg>");;
+
+// Ícones do menu: troque COR pela cor do traço com Substitute()
+gSvgGrade = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='COR' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/></svg>";;
+gSvgPalete = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='COR' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M21 8 12 3 3 8v8l9 5 9-5V8z'/><path d='M3 8l9 5 9-5'/><path d='M12 13v8'/></svg>";;
+gSvgAtualizar = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='COR' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M20 12a8 8 0 1 1-2.6-5.9'/><path d='M20 4v5h-5'/></svg>";;
+gSvgFiltro = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='COR' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3 4h18l-7 8v6l-4 2v-8L3 4z'/></svg>";;
+gSvgCopiar = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='COR' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='9' y='9' width='12' height='12' rx='2'/><path d='M5 15V5a2 2 0 0 1 2-2h10'/></svg>";;
+gSvgVoltar = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='COR' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 18l-6-6 6-6'/></svg>";;
+
+
+--- Studio em inglês (en-US) ---
+
+gCorPrimaria = ColorValue("#1F3A7A");
+gCorDestaque = ColorValue("#3B7BEA");
+gCorFundo = ColorValue("#EEF2F8");
+gCorCampo = ColorValue("#F3F6FB");
+gCorTexto = ColorValue("#14213D");
+gCorRotulo = ColorValue("#3A4459");
+gCorTextoSec = ColorValue("#5B6478");
+gCorBorda = ColorValue("#E3E8F0");
+gCorMenuTexto = ColorValue("#C3CEE8");
+gCorMenuSecao = ColorValue("#7F93C2");
+gCorOK = ColorValue("#2E9E6A");
+gCorOKClaro = ColorValue("#DDF3E8");
+gCorAlerta = ColorValue("#E07B2E");
+gCorAlertaClaro = ColorValue("#FDEBDD");
+gCorErro = ColorValue("#C9463D");
+gCorErroClaro = ColorValue("#F9E1DF");
+gCorInfo = ColorValue("#3B7BEA");
+gCorInfoClaro = ColorValue("#E3EDFD");
+
+gProcessos = Table(
+    {Codigo: "", Nome: "Todos os processos"},
+    {Codigo: "SEPARACAO_CD", Nome: "Separação CD"},
+    {Codigo: "SOBRA_CD", Nome: "Caixotes de sobra"},
+    {Codigo: "INVENTARIO_CD", Nome: "Inventário CD"},
+    {Codigo: "INVENTARIO_LOJA", Nome: "Inventário Loja"}
+);
+
+// Etapas do caixote, situação do item e opções da apuração
+gEtapas = Table(
+    {Codigo: "LISTADO", Nome: "A apurar", Ordem: 1, Cor: ColorValue("#3B7BEA")},
+    {Codigo: "EM_APURACAO", Nome: "Em apuração", Ordem: 2, Cor: ColorValue("#E07B2E")},
+    {Codigo: "APURADO", Nome: "Fazer notas", Ordem: 3, Cor: ColorValue("#7C5CE0")},
+    {Codigo: "EM_ARRUMACAO", Nome: "A enviar", Ordem: 4, Cor: ColorValue("#0E8FA8")},
+    {Codigo: "ARRUMADO", Nome: "Enviado", Ordem: 5, Cor: ColorValue("#2E9E6A")}
+);
+
+gStatusItem = Table(
+    {Codigo: "LISTADO", Nome: "A apurar", Cor: ColorValue("#3B7BEA")},
+    {Codigo: "APURADO", Nome: "Fazer nota", Cor: ColorValue("#7C5CE0")},
+    {Codigo: "LANCADO", Nome: "A enviar", Cor: ColorValue("#0E8FA8")},
+    {Codigo: "ARRUMADO", Nome: "Enviado", Cor: ColorValue("#2E9E6A")},
+    {Codigo: "NAO_LOCALIZADO", Nome: "Não achado", Cor: ColorValue("#C9463D")},
+    {Codigo: "CANCELADO", Nome: "Duplicado", Cor: ColorValue("#5B6478")}
+);
+
+gErros = Table(
+    {Codigo: "ERRO_CD", Nome: "Erro CD"},
+    {Codigo: "SOBRA_PROCEDENTE", Nome: "Sobra procedente"},
+    {Codigo: "ERRO_TERCEIRIZADA", Nome: "Erro terceirizada"}
+);
+
+gSolucoes = Table(
+    {Codigo: "EMITIR", Nome: "Emitir nota"},
+    {Codigo: "OP40", Nome: "OP.40"},
+    {Codigo: "LOJA", Nome: "Ajustar com loja"},
+    {Codigo: "DUPLICADO", Nome: "Duplicado"}
+);
+gUsuario = User().FullName;
+
+gImgFundo = "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='none'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#F5F7FB'/><stop offset='1' stop-color='#E8EDF5'/></linearGradient><radialGradient id='g' cx='0.95' cy='0' r='0.6'><stop offset='0' stop-color='#D2DDF2' stop-opacity='0.9'/><stop offset='1' stop-color='#D2DDF2' stop-opacity='0'/></radialGradient></defs><rect width='1600' height='900' fill='url(#b)'/><rect width='1600' height='900' fill='url(#g)'/></svg>");
+
+gImgMenu = "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 228 900' preserveAspectRatio='none'><defs><linearGradient id='s' x1='0' y1='0' x2='0.35' y2='1'><stop offset='0' stop-color='#1B336E'/><stop offset='1' stop-color='#0F1D42'/></linearGradient></defs><rect width='228' height='900' fill='url(#s)'/><circle cx='228' cy='860' r='150' fill='#FFFFFF' fill-opacity='0.03'/></svg>");
+
+gImgLogo = "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#5B9BFF'/><stop offset='1' stop-color='#2457D6'/></linearGradient></defs><rect width='48' height='48' rx='14' fill='url(#g)'/><g transform='translate(12 12)' fill='none' stroke='#FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 8 12 3 3 8v8l9 5 9-5V8z'/><path d='M3 8l9 5 9-5'/><path d='M12 13v8'/></g></svg>");
+
+// Ícones do menu: troque COR pela cor do traço com Substitute()
+gSvgGrade = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='COR' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/></svg>";
+gSvgPalete = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='COR' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M21 8 12 3 3 8v8l9 5 9-5V8z'/><path d='M3 8l9 5 9-5'/><path d='M12 13v8'/></svg>";
+gSvgAtualizar = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='COR' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M20 12a8 8 0 1 1-2.6-5.9'/><path d='M20 4v5h-5'/></svg>";
+gSvgFiltro = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='COR' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3 4h18l-7 8v6l-4 2v-8L3 4z'/></svg>";
+gSvgCopiar = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='COR' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='9' y='9' width='12' height='12' rx='2'/><path d='M5 15V5a2 2 0 0 1 2-2h10'/></svg>";
+gSvgVoltar = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='COR' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 18l-6-6 6-6'/></svg>";

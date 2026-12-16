@@ -1,0 +1,1760 @@
+Screens:
+  Pagina_Sobras_Palete:
+    Properties:
+      Fill: =RGBA(11, 17, 32, 1)
+      LoadingSpinnerColor: =RGBA(245, 165, 36, 1)
+      OnVisible: |-
+        =Set(varSobSalvando, false);
+        Set(varSobReservando, false);
+        UpdateContext({locSobFechar: false, locSobLimpar: false, locSobEditQtd: false});
+        // Se o app fechou no meio de um palete, recupera o que estava bipado
+        If(
+            IsEmpty(colSobras),
+            IfError(LoadData(colSobras, "colSobras", true), Blank());
+            IfError(LoadData(colSobPaleteSalvo, "colSobPalete", true), Blank());
+            If(!IsEmpty(colSobPaleteSalvo), Set(varSobPalete, First(colSobPaleteSalvo)))
+        );
+        Set(
+            varSobHoje,
+            IfError(
+                CountRows(Filter(InvPaletes, Usuario = Proper(Trim(varNomeUsuario)), Processo = "SOBRA_CD", DataHoraInicio >= Today())),
+                0
+            )
+        );
+        SetFocus(sobTxt)
+    Children:
+      - sobHeroImg:
+          Control: Image@2.2.3
+          Properties:
+            Height: =214
+            Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20640%20214'%20preserveAspectRatio%3D'none'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%23F5A524'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23C2410C'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D'M0%200H640V170%20Q640%20214%20596%20214%20H44%20Q0%20214%200%20170%20Z'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'575'%20cy%3D'18'%20r%3D'130'%20fill%3D'%23FFFFFF'%20fill-opacity%3D'0.08'%2F%3E%3Ccircle%20cx%3D'640'%20cy%3D'150'%20r%3D'80'%20fill%3D'%23FFFFFF'%20fill-opacity%3D'0.06'%2F%3E%3Cpath%20d%3D'M-20%20144%20Q%20160%2084%20330%20134%20T%20680%20114'%20stroke%3D'%23FFFFFF'%20stroke-opacity%3D'0.10'%20stroke-width%3D'2'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E"
+            ImagePosition: =ImagePosition.Fill
+            Width: =Parent.Width
+
+      - sobVoltar:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(255, 255, 255, 0.18)
+            Height: =56
+            RadiusBottomLeft: =19
+            RadiusBottomRight: =19
+            RadiusTopLeft: =19
+            RadiusTopRight: =19
+            Visible: =true
+            Width: =56
+            X: =20
+            Y: =30
+          Children:
+            - sobVoltarIco:
+                Control: Image@2.2.3
+                Properties:
+                  Height: =26
+                  Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23FFFFFF'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M15%2018l-6-6%206-6'%2F%3E%3C%2Fsvg%3E"
+                  Visible: =true
+                  Width: =26
+                  X: =15
+                  Y: =15
+
+            - sobVoltarBtn:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(0, 0, 0, 0)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Font: =Font.'Open Sans'
+                  Height: =56
+                  HoverFill: =RGBA(255, 255, 255, 0.08)
+                  OnSelect: =Back()
+                  PressedFill: =RGBA(255, 255, 255, 0.16)
+                  RadiusBottomLeft: =19
+                  RadiusBottomRight: =19
+                  RadiusTopLeft: =19
+                  RadiusTopRight: =19
+                  Text: =""
+                  Tooltip: ="Voltar"
+                  Width: =56
+
+      - sobTitulo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =Color.White
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =40
+            PaddingLeft: =0
+            PaddingRight: =0
+            Size: =25
+            Text: ="Caixotes de sobra"
+            Width: =330
+            X: =92
+            Y: =26
+
+      - sobSub:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(255, 255, 255, 0.82)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            PaddingLeft: =0
+            PaddingRight: =0
+            Size: =14
+            Text: ="Loja " & varLojaSelecionada.FILIAL & "  ·  " & varNomeUsuario
+            Width: =330
+            X: =92
+            Y: =64
+
+      - sobHoje:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(255, 255, 255, 0.18)
+            Height: =40
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Width: =176
+            X: =444
+            Y: =38
+          Children:
+            - sobHojeTxt:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  Color: =Color.White
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =40
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =13
+                  Text: |-
+                    ="Hoje: " & varSobHoje & If(varSobHoje = 1, " caixote", " caixotes")
+                  Width: =176
+                  X: =0
+                  Y: =0
+
+      - sobLeitor:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =RGBA(42, 55, 84, 1)
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(21, 29, 48, 1)
+            Height: =196
+            RadiusBottomLeft: =26
+            RadiusBottomRight: =26
+            RadiusTopLeft: =26
+            RadiusTopRight: =26
+            Width: =600
+            X: =20
+            Y: =126
+          Children:
+            - sobPasso1:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =If(IsBlank(varSobPalete.Codigo), RGBA(245, 165, 36, 1), RGBA(34, 197, 139, 0.18))
+                  Height: =34
+                  RadiusBottomLeft: =17
+                  RadiusBottomRight: =17
+                  RadiusTopLeft: =17
+                  RadiusTopRight: =17
+                  Width: =132
+                  X: =20
+                  Y: =18
+                Children:
+                  - sobPasso1Txt:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        Color: =If(IsBlank(varSobPalete.Codigo), RGBA(28, 18, 2, 1), RGBA(34, 197, 139, 1))
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =34
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =13
+                        Text: =If(IsBlank(varSobPalete.Codigo), "1  Caixote", "✓  Caixote")
+                        Width: =132
+                        X: =0
+                        Y: =0
+
+            - sobPasso2:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =If(!IsBlank(varSobPalete.Codigo), RGBA(245, 165, 36, 1), RGBA(30, 41, 66, 1))
+                  Height: =34
+                  RadiusBottomLeft: =17
+                  RadiusBottomRight: =17
+                  RadiusTopLeft: =17
+                  RadiusTopRight: =17
+                  Width: =132
+                  X: =162
+                  Y: =18
+                Children:
+                  - sobPasso2Txt:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        Color: =If(!IsBlank(varSobPalete.Codigo), RGBA(28, 18, 2, 1), RGBA(148, 163, 196, 1))
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =34
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =13
+                        Text: ="2  Produtos"
+                        Width: =132
+                        X: =0
+                        Y: =0
+
+            - sobDica:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =34
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =13
+                  Text: =If(IsBlank(varSobPalete.Codigo), "Toque em Novo caixote", "Bipe os produtos")
+                  Width: =276
+                  X: =304
+                  Y: =18
+
+            - sobTxt:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  BorderColor: =If(IsBlank(varSobPalete.Codigo), RGBA(245, 165, 36, 1), RGBA(245, 165, 36, 1))
+                  BorderThickness: =2
+                  Color: =RGBA(241, 245, 255, 1)
+                  Default: =""
+                  Fill: =RGBA(30, 41, 66, 1)
+                  FocusedBorderColor: =If(IsBlank(varSobPalete.Codigo), RGBA(245, 165, 36, 1), RGBA(245, 165, 36, 1))
+                  FocusedBorderThickness: =3
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =76
+                  HintText: =If(IsBlank(varSobPalete.Codigo), "Toque em Novo caixote", "Bipe ou digite o código de barras")
+                  HoverBorderColor: =Self.BorderColor
+                  HoverFill: =RGBA(30, 41, 66, 1)
+                  OnChange: |-
+                    =With(
+                        {cod: Trim(Substitute(Substitute(sobTxt.Text, Char(13), ""), Char(10), ""))},
+                        If(
+                            IsBlank(cod),
+                            false,
+
+                            // ---------- Etiqueta de caixote: o número é automático, não abre pela etiqueta ----------
+                            IsMatch(Upper(cod), "CX-[A-Z0-9]+-\d{1,6}") || IsMatch(Upper(cod), "(CAIXOTE|PALETE)\s*\d{1,6}"),
+                            If(
+                                Upper(cod) = varSobPalete.Codigo,
+                                Notify("Este é o caixote aberto. Agora bipe os produtos.", NotificationType.Information),
+                                Notify("O número do caixote é automático: toque em Novo caixote.", NotificationType.Warning)
+                            ),
+                            // ---------- Produto sem palete aberto ----------
+                            IsBlank(varSobPalete.Codigo),
+                            Notify("Toque em Novo caixote antes de bipar os produtos", NotificationType.Error),
+
+                            // ---------- Produto já bipado neste palete: +1 ----------
+                            !IsBlank(LookUp(colSobras, CODIGO_BARRAS = cod)),
+                            With(
+                                {it: LookUp(colSobras, CODIGO_BARRAS = cod)},
+                                Patch(colSobras, it, {QUANTIDADE: it.QUANTIDADE + 1, ULTIMA: Now()})
+                            );
+                            Set(varSobUltimo, cod);
+                            IfError(SaveData(colSobras, "colSobras"), Blank()),
+
+                            // ---------- Produto novo: cache da sessão, senão consulta o fluxo ----------
+                            Set(varSobProd, LookUp(colSepCacheProd, CODIGO_BARRAS = cod));
+                            If(
+                                IsBlank(varSobProd),
+                                Set(varSobResp, IfError(ConsultaFORN_PROD.Run(cod), Blank()));
+                                IfError(
+                                    With(
+                                        {linhas: Filter(Split(Substitute(Coalesce(varSobResp.dados, ""), Char(13), ""), Char(10)), !IsBlank(Trim(Value)))},
+                                        If(
+                                            CountRows(linhas) >= 2,
+                                            With(
+                                                {c: Split(Substitute(Index(linhas, 2).Value, """", ""), ",")},
+                                                Set(
+                                                    varSobProd,
+                                                    {
+                                                        CODIGO_BARRAS: cod,
+                                                        FORN: Trim(Index(c, 1).Value),
+                                                        PROD: Trim(Index(c, 2).Value),
+                                                        DESC: Trim(Concat(LastN(c, CountRows(c) - 2), Value, ","))
+                                                    }
+                                                );
+                                                Collect(colSepCacheProd, varSobProd)
+                                            )
+                                        )
+                                    ),
+                                    Blank()
+                                )
+                            );
+                            If(
+                                IsBlank(varSobProd.PROD),
+                                Notify("Código " & cod & " não encontrado no cadastro. Confira e bipe de novo.", NotificationType.Error),
+                                Collect(
+                                    colSobras,
+                                    {
+                                        FORN: varSobProd.FORN,
+                                        PROD: varSobProd.PROD,
+                                        DESC: varSobProd.DESC,
+                                        QUANTIDADE: 1,
+                                        LOC: varSobPalete.Codigo,
+                                        CODIGO_BARRAS: cod,
+                                        DATA: Now(),
+                                        HORA: Text(Now(), "hh:mm:ss"),
+                                        ULTIMA: Now(),
+                                        nome: varNomeUsuario
+                                    }
+                                );
+                                Set(varSobUltimo, cod);
+                                IfError(SaveData(colSobras, "colSobras"), Blank())
+                            )
+                        )
+                    );
+                    Reset(sobTxt);
+                    SetFocus(sobTxt)
+                  PaddingLeft: =20
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Size: =22
+                  Width: =560
+                  X: =20
+                  Y: =64
+
+            - sobUltimo:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =If(IsBlank(varSobUltimo), RGBA(148, 163, 196, 1), RGBA(245, 165, 36, 1))
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =32
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =14
+                  Text: |-
+                    =With({u: LookUp(colSobras, CODIGO_BARRAS = varSobUltimo)}, If(IsBlank(u.PROD), "Aguardando leitura...", "Último: " & u.FORN & " / " & u.PROD & "  ·  " & u.QUANTIDADE & If(u.QUANTIDADE = 1, " peça", " peças")))
+                  Width: =560
+                  X: =20
+                  Y: =148
+
+      - sobPalete:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =If(!IsBlank(varSobPalete.Codigo), RGBA(245, 165, 36, 1), RGBA(42, 55, 84, 1))
+            BorderStyle: =If(!IsBlank(varSobPalete.Codigo), BorderStyle.Solid, BorderStyle.Dashed)
+            BorderThickness: =2
+            DropShadow: =DropShadow.None
+            Fill: =If(!IsBlank(varSobPalete.Codigo), RGBA(245, 165, 36, 0.12), RGBA(0, 0, 0, 0))
+            Height: =124
+            RadiusBottomLeft: =26
+            RadiusBottomRight: =26
+            RadiusTopLeft: =26
+            RadiusTopRight: =26
+            Width: =600
+            X: =20
+            Y: =338
+          Children:
+            - sobSemPal:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =124
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =15
+                  Text: ="Nenhum caixote aberto" & Char(10) & "O número vem sozinho"
+                  Visible: =IsBlank(varSobPalete.Codigo)
+                  Width: =270
+                  X: =24
+                  Y: =0
+            - sobNovoCx:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(28, 18, 2, 1)
+                  DisabledColor: =RGBA(241, 245, 255, 0.45)
+                  DisabledFill: =RGBA(30, 41, 66, 1)
+                  DisplayMode: =If(varSobReservando, DisplayMode.Disabled, DisplayMode.Edit)
+                  Fill: =RGBA(245, 165, 36, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =72
+                  HoverColor: =RGBA(28, 18, 2, 1)
+                  HoverFill: =ColorFade(RGBA(245, 165, 36, 1), 8%)
+                  OnSelect: |-
+                    =If(
+                        !IsBlank(varSobPalete.Codigo),
+                        Notify("Feche o caixote " & varSobPalete.Codigo & " antes de abrir outro", NotificationType.Warning),
+
+                        Set(varSobReservando, true);
+                        Set(varSobMsgErro, "");
+                        Set(
+                            varSobUltNum,
+                            IfError(
+                                Coalesce(
+                                    First(
+                                        Sort(
+                                            Filter(InvPaletes, Processo = "SOBRA_CD", Loja = Text(varLojaSelecionada.FILIAL)),
+                                            NumeroCaixote,
+                                            SortOrder.Descending
+                                        )
+                                    ).NumeroCaixote,
+                                    0
+                                ),
+                                Set(varSobMsgErro, FirstError.Message);
+                                -1
+                            )
+                        );
+                        Set(varSobRes, Blank());
+                        If(
+                            varSobUltNum >= 0,
+                            With(
+                                {
+                                    sess: "SOB-" & varLojaSelecionada.FILIAL & "-" & Text(Now(), "yyyymmdd-hhmmss") & "-" & Text(RandBetween(100, 999)),
+                                    cd: Text(varLojaSelecionada.FILIAL)
+                                },
+                                Set(
+                                    varSobRes,
+                                    IfError(
+                                        Patch(
+                                            InvPaletes,
+                                            Defaults(InvPaletes),
+                                            {
+                                                CodigoSessao: sess,
+                                                Processo: "SOBRA_CD",
+                                                TipoPalete: "SOBRA",
+                                                Palete: "CX-" & cd & "-" & Text(varSobUltNum + 1, "0000"),
+                                                NumeroCaixote: varSobUltNum + 1,
+                                                ChaveCaixote: "SOBRA_CD|" & cd & "|" & (varSobUltNum + 1),
+                                                Loja: cd,
+                                                UF: LookUp(collojas, LOJA = cd).UF,
+                                                Usuario: Proper(Trim(varNomeUsuario)),
+                                                UsuarioEmail: User().Email,
+                                                DataHoraInicio: Now(),
+                                                StatusPalete: "EM_CONFERENCIA",
+                                                QtdSKUs: 0,
+                                                QtdPecas: 0
+                                            }
+                                        ),
+                                        Set(varSobMsgErro, FirstError.Message);
+                                        Blank()
+                                    )
+                                );
+                                If(
+                                    IsBlank(varSobRes.ID),
+                                    Set(
+                                        varSobRes,
+                                        IfError(
+                                            Patch(
+                                                InvPaletes,
+                                                Defaults(InvPaletes),
+                                                {
+                                                    CodigoSessao: sess & "b",
+                                                    Processo: "SOBRA_CD",
+                                                    TipoPalete: "SOBRA",
+                                                    Palete: "CX-" & cd & "-" & Text(varSobUltNum + 2, "0000"),
+                                                    NumeroCaixote: varSobUltNum + 2,
+                                                    ChaveCaixote: "SOBRA_CD|" & cd & "|" & (varSobUltNum + 2),
+                                                    Loja: cd,
+                                                    UF: LookUp(collojas, LOJA = cd).UF,
+                                                    Usuario: Proper(Trim(varNomeUsuario)),
+                                                    UsuarioEmail: User().Email,
+                                                    DataHoraInicio: Now(),
+                                                    StatusPalete: "EM_CONFERENCIA",
+                                                    QtdSKUs: 0,
+                                                    QtdPecas: 0
+                                                }
+                                            ),
+                                            Set(varSobMsgErro, FirstError.Message);
+                                            Blank()
+                                        )
+                                    )
+                                );
+                                If(
+                                    IsBlank(varSobRes.ID),
+                                    Set(
+                                        varSobRes,
+                                        IfError(
+                                            Patch(
+                                                InvPaletes,
+                                                Defaults(InvPaletes),
+                                                {
+                                                    CodigoSessao: sess & "c",
+                                                    Processo: "SOBRA_CD",
+                                                    TipoPalete: "SOBRA",
+                                                    Palete: "CX-" & cd & "-" & Text(varSobUltNum + 3, "0000"),
+                                                    NumeroCaixote: varSobUltNum + 3,
+                                                    ChaveCaixote: "SOBRA_CD|" & cd & "|" & (varSobUltNum + 3),
+                                                    Loja: cd,
+                                                    UF: LookUp(collojas, LOJA = cd).UF,
+                                                    Usuario: Proper(Trim(varNomeUsuario)),
+                                                    UsuarioEmail: User().Email,
+                                                    DataHoraInicio: Now(),
+                                                    StatusPalete: "EM_CONFERENCIA",
+                                                    QtdSKUs: 0,
+                                                    QtdPecas: 0
+                                                }
+                                            ),
+                                            Set(varSobMsgErro, FirstError.Message);
+                                            Blank()
+                                        )
+                                    )
+                                )
+                            )
+                        );
+                        Set(varSobReservando, false);
+                        If(
+                            IsBlank(varSobRes.ID),
+                            Notify("Não consegui criar o caixote: " & Coalesce(varSobMsgErro, "sem resposta do SharePoint"), NotificationType.Error, 0),
+                            Set(varSobPalete, {Codigo: varSobRes.Palete, Inicio: varSobRes.DataHoraInicio, Sessao: varSobRes.CodigoSessao});
+                            ClearCollect(colSobPaleteSalvo, varSobPalete);
+                            IfError(SaveData(colSobPaleteSalvo, "colSobPalete"), Blank());
+                            Notify("Caixote " & varSobRes.Palete & " aberto. Coloque a etiqueta com este número e bipe os produtos.", NotificationType.Success, 6000)
+                        );
+                        SetFocus(sobTxt)
+                    )
+                  PressedColor: =RGBA(28, 18, 2, 1)
+                  PressedFill: =ColorFade(RGBA(245, 165, 36, 1), -14%)
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Size: =17
+                  Text: =If(varSobReservando, "Criando...", "+  Novo caixote")
+                  Visible: =IsBlank(varSobPalete.Codigo)
+                  Width: =276
+                  X: =300
+                  Y: =26
+
+            - sobPalIco:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(245, 165, 36, 1)
+                  Height: =76
+                  RadiusBottomLeft: =22
+                  RadiusBottomRight: =22
+                  RadiusTopLeft: =22
+                  RadiusTopRight: =22
+                  Visible: =!IsBlank(varSobPalete.Codigo)
+                  Width: =76
+                  X: =22
+                  Y: =24
+                Children:
+                  - sobPalIcoImg:
+                      Control: Image@2.2.3
+                      Properties:
+                        Height: =44
+                        Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%231C1202'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%202%202%207l10%205%2010-5z'%2F%3E%3Cpath%20d%3D'M2%2012l10%205%2010-5'%2F%3E%3Cpath%20d%3D'M2%2017l10%205%2010-5'%2F%3E%3C%2Fsvg%3E"
+                        Width: =44
+                        X: =16
+                        Y: =16
+
+            - sobPalCap:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(245, 165, 36, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =22
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =12
+                  Text: ="CAIXOTE ABERTO"
+                  Visible: =!IsBlank(varSobPalete.Codigo)
+                  Width: =220
+                  X: =116
+                  Y: =18
+
+            - sobPalCod:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(241, 245, 255, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =50
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =24
+                  Text: =varSobPalete.Codigo
+                  Visible: =!IsBlank(varSobPalete.Codigo)
+                  Width: =230
+                  X: =116
+                  Y: =38
+
+            - sobPalInfo:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Normal
+                  Height: =24
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =13
+                  Text: ="Aberto às " & Text(varSobPalete.Inicio, "hh:mm") & "  ·  " & DateDiff(varSobPalete.Inicio, Now(), TimeUnit.Minutes) & " min"
+                  Visible: =!IsBlank(varSobPalete.Codigo)
+                  Width: =230
+                  X: =116
+                  Y: =86
+
+            - sobSkus:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  Color: =RGBA(241, 245, 255, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =44
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =28
+                  Text: =CountRows(colSobras)
+                  Visible: =!IsBlank(varSobPalete.Codigo)
+                  Width: =96
+                  X: =344
+                  Y: =26
+
+            - sobSkusCap:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =22
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =12
+                  Text: ="SKUs"
+                  Visible: =!IsBlank(varSobPalete.Codigo)
+                  Width: =96
+                  X: =344
+                  Y: =70
+
+            - sobPecas:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  Color: =RGBA(241, 245, 255, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =44
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =28
+                  Text: =Sum(colSobras, QUANTIDADE)
+                  Visible: =!IsBlank(varSobPalete.Codigo)
+                  Width: =96
+                  X: =440
+                  Y: =26
+
+            - sobPecasCap:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =22
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =12
+                  Text: ="Peças"
+                  Visible: =!IsBlank(varSobPalete.Codigo)
+                  Width: =96
+                  X: =440
+                  Y: =70
+
+            - sobDescartar:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(242, 84, 91, 0.16)
+                  Height: =48
+                  RadiusBottomLeft: =16
+                  RadiusBottomRight: =16
+                  RadiusTopLeft: =16
+                  RadiusTopRight: =16
+                  Visible: =!IsBlank(varSobPalete.Codigo)
+                  Width: =48
+                  X: =544
+                  Y: =34
+                Children:
+                  - sobDescartarIco:
+                      Control: Image@2.2.3
+                      Properties:
+                        Height: =24
+                        Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23F2545B'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M3%206h18'%2F%3E%3Cpath%20d%3D'M8%206V4h8v2'%2F%3E%3Cpath%20d%3D'M6%206l1%2014h10l1-14'%2F%3E%3Cpath%20d%3D'M10%2011v5M14%2011v5'%2F%3E%3C%2Fsvg%3E"
+                        Visible: =true
+                        Width: =24
+                        X: =12
+                        Y: =12
+
+                  - sobDescartarBtn:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderThickness: =0
+                        Color: =RGBA(0, 0, 0, 0)
+                        Fill: =RGBA(0, 0, 0, 0)
+                        Font: =Font.'Open Sans'
+                        Height: =48
+                        HoverFill: =RGBA(255, 255, 255, 0.08)
+                        OnSelect: |-
+                          =UpdateContext({locSobLimpar: true})
+                        PressedFill: =RGBA(255, 255, 255, 0.16)
+                        RadiusBottomLeft: =16
+                        RadiusBottomRight: =16
+                        RadiusTopLeft: =16
+                        RadiusTopRight: =16
+                        Text: =""
+                        Tooltip: ="Descartar caixote"
+                        Width: =48
+
+      - sobListaTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(241, 245, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            PaddingLeft: =0
+            PaddingRight: =0
+            Size: =18
+            Text: ="Itens do caixote"
+            Width: =300
+            X: =24
+            Y: =480
+
+      - sobListaQtd:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(148, 163, 196, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =32
+            PaddingLeft: =0
+            PaddingRight: =0
+            Size: =13
+            Text: =If(IsEmpty(colSobras), "", CountRows(colSobras) & " SKUs")
+            Width: =296
+            X: =320
+            Y: =480
+
+      - sobVazioIco:
+          Control: Image@2.2.3
+          Properties:
+            Height: =100
+            Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%232A3754'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M21%208%2012%203%203%208v8l9%205%209-5V8z'%2F%3E%3Cpath%20d%3D'M3%208l9%205%209-5'%2F%3E%3Cpath%20d%3D'M12%2013v8'%2F%3E%3C%2Fsvg%3E"
+            Visible: =IsEmpty(colSobras)
+            Width: =100
+            X: =270
+            Y: =600
+
+      - sobVazioTxt:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(148, 163, 196, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =30
+            PaddingLeft: =0
+            PaddingRight: =0
+            Size: =16
+            Text: ="Nenhum item bipado ainda"
+            Visible: =IsEmpty(colSobras)
+            Width: =600
+            X: =20
+            Y: =712
+
+      - sobGal:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            BorderThickness: =0
+            Height: =Parent.Height - Self.Y - 120
+            Items: =Sort(colSobras, ULTIMA, SortOrder.Descending)
+            ShowScrollbar: =false
+            TemplatePadding: =0
+            TemplateSize: =136
+            Visible: =!IsEmpty(colSobras)
+            Width: =600
+            X: =20
+            Y: =520
+          Children:
+            - sobItem:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =RGBA(245, 165, 36, 1)
+                  BorderThickness: =If(ThisItem.CODIGO_BARRAS = varSobUltimo, 2, 0)
+                  DropShadow: =DropShadow.None
+                  Fill: =If(ThisItem.CODIGO_BARRAS = varSobUltimo, RGBA(245, 165, 36, 0.12), RGBA(21, 29, 48, 1))
+                  Height: =124
+                  RadiusBottomLeft: =22
+                  RadiusBottomRight: =22
+                  RadiusTopLeft: =22
+                  RadiusTopRight: =22
+                  Width: =590
+                  Y: =4
+                Children:
+                  - sobItProd:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(241, 245, 255, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =30
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =17
+                        Text: =ThisItem.FORN & "  /  " & ThisItem.PROD
+                        Width: =360
+                        X: =20
+                        Y: =12
+
+                  - sobItDesc:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(148, 163, 196, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Normal
+                        Height: =42
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =13
+                        Text: =ThisItem.DESC
+                        VerticalAlign: =VerticalAlign.Top
+                        Width: =360
+                        X: =20
+                        Y: =42
+
+                  - sobItEan:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(148, 163, 196, 0.8)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Normal
+                        Height: =24
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =12
+                        Text: ="EAN " & ThisItem.CODIGO_BARRAS & "  ·  " & ThisItem.HORA
+                        Width: =360
+                        X: =20
+                        Y: =88
+
+                  - sobItExcluir:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(0, 0, 0, 0)
+                        Height: =36
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        Visible: =true
+                        Width: =36
+                        X: =548
+                        Y: =10
+                      Children:
+                        - sobItExcluirIco:
+                            Control: Image@2.2.3
+                            Properties:
+                              Height: =18
+                              Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2394A3C4'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M6%206l12%2012M18%206%206%2018'%2F%3E%3C%2Fsvg%3E"
+                              Visible: =true
+                              Width: =18
+                              X: =9
+                              Y: =9
+
+                        - sobItExcluirBtn:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderThickness: =0
+                              Color: =RGBA(0, 0, 0, 0)
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Font: =Font.'Open Sans'
+                              Height: =36
+                              HoverFill: =RGBA(255, 255, 255, 0.08)
+                              OnSelect: |-
+                                =Remove(colSobras, LookUp(colSobras, CODIGO_BARRAS = ThisItem.CODIGO_BARRAS));
+                                IfError(SaveData(colSobras, "colSobras"), Blank())
+                              PressedFill: =RGBA(255, 255, 255, 0.16)
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              Text: =""
+                              Tooltip: ="Tirar item do caixote"
+                              Width: =36
+
+                  - sobItCont:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(30, 41, 66, 1)
+                        Height: =56
+                        RadiusBottomLeft: =28
+                        RadiusBottomRight: =28
+                        RadiusTopLeft: =28
+                        RadiusTopRight: =28
+                        Width: =184
+                        X: =400
+                        Y: =56
+                      Children:
+                        - sobItMenos:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderThickness: =0
+                              Color: =RGBA(241, 245, 255, 1)
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Bold
+                              Height: =56
+                              HoverColor: =RGBA(241, 245, 255, 1)
+                              HoverFill: =RGBA(255, 255, 255, 0.08)
+                              OnSelect: |-
+                                =With(
+                                    {it: LookUp(colSobras, CODIGO_BARRAS = ThisItem.CODIGO_BARRAS)},
+                                    If(it.QUANTIDADE > 1, Patch(colSobras, it, {QUANTIDADE: it.QUANTIDADE - 1}), Remove(colSobras, it))
+                                );
+                                IfError(SaveData(colSobras, "colSobras"), Blank())
+                              PressedFill: =RGBA(255, 255, 255, 0.16)
+                              RadiusBottomLeft: =28
+                              RadiusBottomRight: =28
+                              RadiusTopLeft: =28
+                              RadiusTopRight: =28
+                              Size: =24
+                              Text: ="−"
+                              Width: =56
+
+                        - sobItQtd:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderThickness: =0
+                              Color: =RGBA(241, 245, 255, 1)
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Bold
+                              Height: =56
+                              HoverColor: =RGBA(241, 245, 255, 1)
+                              HoverFill: =RGBA(255, 255, 255, 0.08)
+                              OnSelect: |-
+                                =Set(varSobItemEdit, ThisItem);
+                                Reset(sobTxtQtd);
+                                UpdateContext({locSobEditQtd: true})
+                              PressedFill: =RGBA(255, 255, 255, 0.16)
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              Size: =22
+                              Text: =ThisItem.QUANTIDADE
+                              Tooltip: ="Toque para digitar a quantidade"
+                              Width: =72
+                              X: =56
+
+                        - sobItMais:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderThickness: =0
+                              Color: =RGBA(241, 245, 255, 1)
+                              Fill: =RGBA(0, 0, 0, 0)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Bold
+                              Height: =56
+                              HoverColor: =RGBA(241, 245, 255, 1)
+                              HoverFill: =RGBA(255, 255, 255, 0.08)
+                              OnSelect: |-
+                                =Patch(colSobras, LookUp(colSobras, CODIGO_BARRAS = ThisItem.CODIGO_BARRAS), {QUANTIDADE: ThisItem.QUANTIDADE + 1, ULTIMA: Now()});
+                                Set(varSobUltimo, ThisItem.CODIGO_BARRAS);
+                                IfError(SaveData(colSobras, "colSobras"), Blank())
+                              PressedFill: =RGBA(255, 255, 255, 0.16)
+                              RadiusBottomLeft: =28
+                              RadiusBottomRight: =28
+                              RadiusTopLeft: =28
+                              RadiusTopRight: =28
+                              Size: =24
+                              Text: ="+"
+                              Width: =56
+                              X: =128
+
+      - sobRodape:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =RGBA(42, 55, 84, 1)
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(21, 29, 48, 1)
+            Height: =112
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =28
+            RadiusTopRight: =28
+            Width: =Parent.Width
+            Y: =Parent.Height - 112
+          Children:
+            - sobFechar:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(28, 18, 2, 1)
+                  DisabledColor: =RGBA(241, 245, 255, 0.45)
+                  DisabledFill: =RGBA(30, 41, 66, 1)
+                  DisplayMode: =If(IsEmpty(colSobras) || varSobSalvando, DisplayMode.Disabled, DisplayMode.Edit)
+                  Fill: =RGBA(245, 165, 36, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =72
+                  HoverColor: =RGBA(28, 18, 2, 1)
+                  HoverFill: =ColorFade(RGBA(245, 165, 36, 1), 8%)
+                  OnSelect: |-
+                    =UpdateContext({locSobFechar: true})
+                  PressedColor: =RGBA(28, 18, 2, 1)
+                  PressedFill: =ColorFade(RGBA(245, 165, 36, 1), -14%)
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Size: =18
+                  Text: =If(IsEmpty(colSobras), "Fechar caixote", "Fechar caixote  ·  " & CountRows(colSobras) & " SKUs  ·  " & Sum(colSobras, QUANTIDADE) & " peças")
+                  Width: =600
+                  X: =20
+                  Y: =20
+
+      - sobPopFechar:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(3, 6, 15, 0.74)
+            Height: =Parent.Height
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Visible: =locSobFechar && !varSobSalvando
+            Width: =Parent.Width
+          Children:
+            - sobPopFecharCard:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =RGBA(42, 55, 84, 1)
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(21, 29, 48, 1)
+                  Height: =420
+                  RadiusBottomLeft: =28
+                  RadiusBottomRight: =28
+                  RadiusTopLeft: =28
+                  RadiusTopRight: =28
+                  Width: =592
+                  X: =24
+                  Y: =(Parent.Height - 420) / 2
+                Children:
+                  - sobPopFecharTit:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(241, 245, 255, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =40
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =23
+                        Text: ="Fechar o caixote " & varSobPalete.Codigo & "?"
+                        Width: =536
+                        X: =28
+                        Y: =28
+
+                  - sobPopFecharSub:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(148, 163, 196, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Normal
+                        Height: =26
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =14
+                        Text: ="Confira se todos os itens foram bipados."
+                        Width: =536
+                        X: =28
+                        Y: =68
+
+                  - sobPopT1:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(30, 41, 66, 1)
+                        Height: =104
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Width: =168
+                        X: =28
+                        Y: =112
+                      Children:
+                        - sobPopT1Val:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              Color: =RGBA(245, 165, 36, 1)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Bold
+                              Height: =46
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =28
+                              Text: =CountRows(colSobras)
+                              Width: =168
+                              X: =0
+                              Y: =16
+
+                        - sobPopT1Cap:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              Color: =RGBA(148, 163, 196, 1)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =24
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =12
+                              Text: ="SKUs"
+                              Width: =168
+                              X: =0
+                              Y: =64
+
+                  - sobPopT2:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(30, 41, 66, 1)
+                        Height: =104
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Width: =168
+                        X: =212
+                        Y: =112
+                      Children:
+                        - sobPopT2Val:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              Color: =RGBA(245, 165, 36, 1)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Bold
+                              Height: =46
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =28
+                              Text: =Sum(colSobras, QUANTIDADE)
+                              Width: =168
+                              X: =0
+                              Y: =16
+
+                        - sobPopT2Cap:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              Color: =RGBA(148, 163, 196, 1)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =24
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =12
+                              Text: ="Peças"
+                              Width: =168
+                              X: =0
+                              Y: =64
+
+                  - sobPopT3:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =RGBA(30, 41, 66, 1)
+                        Height: =104
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Width: =168
+                        X: =396
+                        Y: =112
+                      Children:
+                        - sobPopT3Val:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              Color: =RGBA(245, 165, 36, 1)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Bold
+                              Height: =46
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =28
+                              Text: =DateDiff(varSobPalete.Inicio, Now(), TimeUnit.Minutes)
+                              Width: =168
+                              X: =0
+                              Y: =16
+
+                        - sobPopT3Cap:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              Color: =RGBA(148, 163, 196, 1)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =24
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =12
+                              Text: ="Minutos"
+                              Width: =168
+                              X: =0
+                              Y: =64
+
+                  - sobPopFecharTxt:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(148, 163, 196, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Normal
+                        Height: =60
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =14
+                        Text: ="O caixote vai para a lista e aparece na hora no app de gestão como A APURAR."
+                        Width: =536
+                        X: =28
+                        Y: =232
+
+                  - sobPopFecharNao:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(42, 55, 84, 1)
+                        BorderThickness: =1
+                        Color: =RGBA(241, 245, 255, 1)
+                        DisabledColor: =RGBA(241, 245, 255, 0.45)
+                        DisabledFill: =RGBA(30, 41, 66, 1)
+                        Fill: =RGBA(30, 41, 66, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =72
+                        HoverColor: =RGBA(241, 245, 255, 1)
+                        HoverFill: =ColorFade(RGBA(30, 41, 66, 1), 8%)
+                        OnSelect: |-
+                          =UpdateContext({locSobFechar: false})
+                        PressedColor: =RGBA(241, 245, 255, 1)
+                        PressedFill: =ColorFade(RGBA(30, 41, 66, 1), -14%)
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Size: =17
+                        Text: ="Continuar bipando"
+                        Width: =260
+                        X: =28
+                        Y: =316
+
+                  - sobPopFecharOk:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderThickness: =0
+                        Color: =Color.White
+                        DisabledColor: =RGBA(241, 245, 255, 0.45)
+                        DisabledFill: =RGBA(30, 41, 66, 1)
+                        Fill: =RGBA(34, 197, 139, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =72
+                        HoverColor: =Color.White
+                        HoverFill: =ColorFade(RGBA(34, 197, 139, 1), 8%)
+                        OnSelect: |-
+                          =UpdateContext({locSobFechar: false});
+                          If(
+                              IsBlank(varSobPalete.Sessao) || IsEmpty(colSobras),
+                              Notify("Caixote sem sessão ou sem itens. Descarte e toque em Novo caixote.", NotificationType.Error),
+
+                              Set(varSobSalvando, true);
+                              Set(varSobMsgErro, "");
+                              Set(varSobErroEmail, false);
+                              Clear(colSobErros);
+
+                              // 1) PALETE: se já foi gravado numa tentativa anterior, usa o mesmo
+                              Set(varSobIdPalete, LookUp(InvPaletes, CodigoSessao = varSobPalete.Sessao).ID);
+                              Set(
+                                  varSobCab,
+                                  IfError(
+                                      Patch(
+                                          InvPaletes,
+                                          If(
+                                              IsBlank(varSobIdPalete),
+                                              Defaults(InvPaletes),
+                                              LookUp(InvPaletes, ID = varSobIdPalete)
+                                          ),
+                                          {
+                                              CodigoSessao: varSobPalete.Sessao,
+                                              Processo: "SOBRA_CD",
+                                              TipoPalete: "SOBRA",
+                                              Palete: varSobPalete.Codigo,
+                                              Loja: Text(varLojaSelecionada.FILIAL),
+                                              UF: LookUp(collojas, LOJA = Text(varLojaSelecionada.FILIAL)).UF,
+                                              Usuario: Proper(Trim(varNomeUsuario)),
+                                              UsuarioEmail: User().Email,
+                                              DataHoraInicio: varSobPalete.Inicio,
+                                              DataHoraFim: Now(),
+                                              DuracaoMin: DateDiff(varSobPalete.Inicio, Now(), TimeUnit.Minutes),
+                                              QtdSKUs: CountRows(colSobras),
+                                              QtdPecas: Sum(colSobras, QUANTIDADE),
+                                              StatusPalete: "LISTADO",
+                                              QtdArrumados: 0,
+                                              QtdNaoLocalizados: 0
+                                          }
+                                      ),
+                                      Set(varSobMsgErro, FirstError.Message);
+                                      Blank()
+                                  )
+                              );
+
+                              If(
+                                  IsBlank(varSobCab.ID),
+                                  Set(varSobSalvando, false);
+                                  Notify(
+                                      "Caixote NÃO gravado: " & Coalesce(varSobMsgErro, "sem resposta do SharePoint"),
+                                      NotificationType.Error,
+                                      0
+                                  ),
+
+                                  // 2) ITENS: um por um; só vale como gravado se o SharePoint devolver o ID
+                                  ForAll(
+                                      colSobras As s,
+                                      With(
+                                          {chave: varSobPalete.Sessao & "|" & s.CODIGO_BARRAS},
+                                          With(
+                                              {idItem: LookUp(InvPaleteItens, CodigoItem = chave).ID},
+                                              If(
+                                                  IfError(
+                                                      IsBlank(
+                                                          Patch(
+                                                              InvPaleteItens,
+                                                              If(
+                                                                  IsBlank(idItem),
+                                                                  Defaults(InvPaleteItens),
+                                                                  LookUp(InvPaleteItens, ID = idItem)
+                                                              ),
+                                                              {
+                                                                  CodigoItem: chave,
+                                                                  PaleteID: varSobCab.ID,
+                                                                  CodigoSessao: varSobPalete.Sessao,
+                                                                  Processo: "SOBRA_CD",
+                                                                  Palete: varSobPalete.Codigo,
+                                                                  Loja: Text(varLojaSelecionada.FILIAL),
+                                                                  Usuario: Proper(Trim(varNomeUsuario)),
+                                                                  Fornecedor: s.FORN,
+                                                                  Produto: s.PROD,
+                                                                  Descricao: Left(s.DESC, 255),
+                                                                  CodigoBarras: s.CODIGO_BARRAS,
+                                                                  Quantidade: s.QUANTIDADE,
+                                                                  PrimeiraBipagem: s.DATA,
+                                                                  UltimaBipagem: Coalesce(s.ULTIMA, s.DATA),
+                                                                  StatusItem: "LISTADO"
+                                                              }
+                                                          ).ID
+                                                      ),
+                                                      Collect(colSobErros, {EAN: s.CODIGO_BARRAS, Erro: FirstError.Message});
+                                                      false
+                                                  ),
+                                                  Collect(colSobErros, {EAN: s.CODIGO_BARRAS, Erro: "sem resposta do SharePoint"})
+                                              )
+                                          )
+                                      )
+                                  );
+
+                                  // 3) RESULTADO
+                                  If(
+                                      !IsEmpty(colSobErros),
+                                      // Não apaga nada: os itens ficam no celular e a nova tentativa completa o que faltou
+                                      Set(varSobSalvando, false);
+                                      Notify(
+                                          CountRows(colSobErros) & " de " & CountRows(colSobras) & " itens NÃO gravados. Toque em Fechar de novo. EAN " & First(colSobErros).EAN & ": " & First(colSobErros).Erro,
+                                          NotificationType.Error,
+                                          0
+                                      ),
+
+                                      Notify(
+                                          "Caixote " & varSobPalete.Codigo & " salvo: " & CountRows(colSobras) & " SKUs, " & Sum(colSobras, QUANTIDADE) & " peças" & If(varSobErroEmail, " (e-mail não enviado)", ""),
+                                          NotificationType.Success
+                                      );
+                                      Clear(colSobras);
+                                      Clear(colSobPaleteSalvo);
+                                      Set(varSobPalete, Blank());
+                                      Set(varSobUltimo, "");
+                                      IfError(SaveData(colSobras, "colSobras"), Blank());
+                                      IfError(SaveData(colSobPaleteSalvo, "colSobPalete"), Blank());
+                                      Set(varSobHoje, varSobHoje + 1);
+                                      Set(varSobSalvando, false);
+                                      SetFocus(sobTxt)
+                                  )
+                              )
+                          )
+                        PressedColor: =Color.White
+                        PressedFill: =ColorFade(RGBA(34, 197, 139, 1), -14%)
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Size: =17
+                        Text: ="Fechar e salvar"
+                        Width: =260
+                        X: =304
+                        Y: =316
+
+      - sobPopLimpar:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(3, 6, 15, 0.74)
+            Height: =Parent.Height
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Visible: =locSobLimpar
+            Width: =Parent.Width
+          Children:
+            - sobPopLimparCard:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =RGBA(42, 55, 84, 1)
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(21, 29, 48, 1)
+                  Height: =300
+                  RadiusBottomLeft: =28
+                  RadiusBottomRight: =28
+                  RadiusTopLeft: =28
+                  RadiusTopRight: =28
+                  Width: =592
+                  X: =24
+                  Y: =(Parent.Height - 300) / 2
+                Children:
+                  - sobPopLimparTit:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(241, 245, 255, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =40
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =23
+                        Text: ="Descartar o caixote " & varSobPalete.Codigo & "?"
+                        Width: =536
+                        X: =28
+                        Y: =28
+
+                  - sobPopLimparTxt:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(148, 163, 196, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Normal
+                        Height: =90
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =15
+                        Text: ="Os " & CountRows(colSobras) & " itens bipados saem do celular e nada é gravado na lista."
+                        Width: =536
+                        X: =28
+                        Y: =76
+
+                  - sobPopLimparNao:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(42, 55, 84, 1)
+                        BorderThickness: =1
+                        Color: =RGBA(241, 245, 255, 1)
+                        DisabledColor: =RGBA(241, 245, 255, 0.45)
+                        DisabledFill: =RGBA(30, 41, 66, 1)
+                        Fill: =RGBA(30, 41, 66, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =72
+                        HoverColor: =RGBA(241, 245, 255, 1)
+                        HoverFill: =ColorFade(RGBA(30, 41, 66, 1), 8%)
+                        OnSelect: |-
+                          =UpdateContext({locSobLimpar: false})
+                        PressedColor: =RGBA(241, 245, 255, 1)
+                        PressedFill: =ColorFade(RGBA(30, 41, 66, 1), -14%)
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Size: =17
+                        Text: ="Voltar"
+                        Width: =260
+                        X: =28
+                        Y: =196
+
+                  - sobPopLimparOk:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderThickness: =0
+                        Color: =Color.White
+                        DisabledColor: =RGBA(241, 245, 255, 0.45)
+                        DisabledFill: =RGBA(30, 41, 66, 1)
+                        Fill: =RGBA(242, 84, 91, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =72
+                        HoverColor: =Color.White
+                        HoverFill: =ColorFade(RGBA(242, 84, 91, 1), 8%)
+                        OnSelect: |-
+                          =With(
+                              {idCx: LookUp(InvPaletes, CodigoSessao = varSobPalete.Sessao).ID},
+                              If(!IsBlank(idCx), IfError(Patch(InvPaletes, LookUp(InvPaletes, ID = idCx), {StatusPalete: "DESCARTADO"}).ID, 0))
+                          );
+                          Clear(colSobras);
+                          Clear(colSobPaleteSalvo);
+                          Set(varSobPalete, Blank());
+                          Set(varSobUltimo, "");
+                          IfError(SaveData(colSobras, "colSobras"); SaveData(colSobPaleteSalvo, "colSobPalete"), Blank());
+                          UpdateContext({locSobLimpar: false});
+                          SetFocus(sobTxt)
+                        PressedColor: =Color.White
+                        PressedFill: =ColorFade(RGBA(242, 84, 91, 1), -14%)
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Size: =17
+                        Text: ="Descartar"
+                        Width: =260
+                        X: =304
+                        Y: =196
+
+      - sobPopQtd:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(3, 6, 15, 0.74)
+            Height: =Parent.Height
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Visible: =locSobEditQtd
+            Width: =Parent.Width
+          Children:
+            - sobPopQtdCard:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =RGBA(42, 55, 84, 1)
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(21, 29, 48, 1)
+                  Height: =372
+                  RadiusBottomLeft: =28
+                  RadiusBottomRight: =28
+                  RadiusTopLeft: =28
+                  RadiusTopRight: =28
+                  Width: =592
+                  X: =24
+                  Y: =(Parent.Height - 372) / 2
+                Children:
+                  - sobPopQtdTit:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(245, 165, 36, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =34
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =19
+                        Text: =varSobItemEdit.FORN & "  /  " & varSobItemEdit.PROD
+                        Width: =536
+                        X: =28
+                        Y: =26
+
+                  - sobPopQtdSub:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(148, 163, 196, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Normal
+                        Height: =26
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =14
+                        Text: ="Quantidade no caixote (0 tira o item)"
+                        Width: =536
+                        X: =28
+                        Y: =62
+
+                  - sobTxtQtd:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(245, 165, 36, 1)
+                        BorderThickness: =2
+                        Color: =RGBA(241, 245, 255, 1)
+                        Default: =Text(varSobItemEdit.QUANTIDADE)
+                        Fill: =RGBA(30, 41, 66, 1)
+                        FocusedBorderColor: =RGBA(245, 165, 36, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Format: =TextFormat.Number
+                        Height: =96
+                        HoverFill: =RGBA(30, 41, 66, 1)
+                        RadiusBottomLeft: =22
+                        RadiusBottomRight: =22
+                        RadiusTopLeft: =22
+                        RadiusTopRight: =22
+                        Size: =36
+                        Width: =536
+                        X: =28
+                        Y: =108
+
+                  - sobPopQtdNao:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(42, 55, 84, 1)
+                        BorderThickness: =1
+                        Color: =RGBA(241, 245, 255, 1)
+                        DisabledColor: =RGBA(241, 245, 255, 0.45)
+                        DisabledFill: =RGBA(30, 41, 66, 1)
+                        Fill: =RGBA(30, 41, 66, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =72
+                        HoverColor: =RGBA(241, 245, 255, 1)
+                        HoverFill: =ColorFade(RGBA(30, 41, 66, 1), 8%)
+                        OnSelect: |-
+                          =UpdateContext({locSobEditQtd: false})
+                        PressedColor: =RGBA(241, 245, 255, 1)
+                        PressedFill: =ColorFade(RGBA(30, 41, 66, 1), -14%)
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Size: =17
+                        Text: ="Cancelar"
+                        Width: =260
+                        X: =28
+                        Y: =268
+
+                  - sobPopQtdOk:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderThickness: =0
+                        Color: =RGBA(28, 18, 2, 1)
+                        DisabledColor: =RGBA(241, 245, 255, 0.45)
+                        DisabledFill: =RGBA(30, 41, 66, 1)
+                        Fill: =RGBA(245, 165, 36, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Bold
+                        Height: =72
+                        HoverColor: =RGBA(28, 18, 2, 1)
+                        HoverFill: =ColorFade(RGBA(245, 165, 36, 1), 8%)
+                        OnSelect: |-
+                          =With(
+                              {
+                                  q: Value(sobTxtQtd.Text),
+                                  it: LookUp(colSobras, CODIGO_BARRAS = varSobItemEdit.CODIGO_BARRAS)
+                              },
+                              If(
+                                  IsBlank(q) || q < 0,
+                                  Notify("Digite uma quantidade válida", NotificationType.Error),
+                                  If(q = 0, Remove(colSobras, it), Patch(colSobras, it, {QUANTIDADE: RoundDown(q, 0), ULTIMA: Now()}));
+                                  IfError(SaveData(colSobras, "colSobras"), Blank());
+                                  UpdateContext({locSobEditQtd: false});
+                                  SetFocus(sobTxt)
+                              )
+                          )
+                        PressedColor: =RGBA(28, 18, 2, 1)
+                        PressedFill: =ColorFade(RGBA(245, 165, 36, 1), -14%)
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Size: =17
+                        Text: ="Salvar"
+                        Width: =260
+                        X: =304
+                        Y: =268
+
+      - sobPopSalvando:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(3, 6, 15, 0.8)
+            Height: =Parent.Height
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Visible: =varSobSalvando
+            Width: =Parent.Width
+          Children:
+            - sobSalvandoTxt:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  Color: =Color.White
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =120
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =20
+                  Text: ="Salvando o caixote " & varSobPalete.Codigo & "..." & Char(10) & "Não feche o app."
+                  Width: =640
+                  X: =0
+                  Y: =(Parent.Height - 120) / 2

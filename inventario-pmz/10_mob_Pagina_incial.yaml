@@ -1,0 +1,440 @@
+Screens:
+  Pagina_incial:
+    Properties:
+      Fill: =RGBA(11, 17, 32, 1)
+      LoadingSpinnerColor: =RGBA(79, 140, 255, 1)
+      OnVisible: |-
+        =Set(varLoginStep, 1);
+        Set(VarLocacao, "");
+        Set(VarLocacaoFOR, "");
+        // lembra o último nome e loja usados neste celular
+        IfError(LoadData(colLogLembrar, "mobLogin", true), Blank());
+        // UF de cada loja (usada ao gravar os paletes)
+        ClearCollect(
+            collojas,
+            {LOJA: "VEGA", UF: "AM"},
+            {LOJA: "16", UF: "RR"},
+            {LOJA: "29", UF: "RR"},
+            {LOJA: "1", UF: "MT"},
+            {LOJA: "2", UF: "MT"},
+            {LOJA: "3", UF: "MT"},
+            {LOJA: "4", UF: "MT"},
+            {LOJA: "5", UF: "MT"},
+            {LOJA: "6", UF: "MA"},
+            {LOJA: "7", UF: "MA"},
+            {LOJA: "9", UF: "AM"},
+            {LOJA: "10", UF: "MT"},
+            {LOJA: "11", UF: "MT"},
+            {LOJA: "12", UF: "MA"},
+            {LOJA: "13", UF: "MA"},
+            {LOJA: "14", UF: "MT"},
+            {LOJA: "15", UF: "MA"},
+            {LOJA: "17", UF: "MT"},
+            {LOJA: "18", UF: "AM"},
+            {LOJA: "19", UF: "MA"},
+            {LOJA: "20", UF: "MT"},
+            {LOJA: "21", UF: "MT"},
+            {LOJA: "22", UF: "MT"},
+            {LOJA: "24", UF: "AM"},
+            {LOJA: "27", UF: "PA1"},
+            {LOJA: "30", UF: "AM"},
+            {LOJA: "31", UF: "AM"},
+            {LOJA: "32", UF: "AM"},
+            {LOJA: "33", UF: "AM"},
+            {LOJA: "34", UF: "AM"},
+            {LOJA: "35", UF: "RR"},
+            {LOJA: "36", UF: "AM"},
+            {LOJA: "37", UF: "AM"},
+            {LOJA: "38", UF: "AM"},
+            {LOJA: "40", UF: "AP"},
+            {LOJA: "41", UF: "AM"},
+            {LOJA: "42", UF: "AM"},
+            {LOJA: "43", UF: "AM"},
+            {LOJA: "44", UF: "AM"},
+            {LOJA: "45", UF: "RR"},
+            {LOJA: "46", UF: "AP"},
+            {LOJA: "47", UF: "RR"},
+            {LOJA: "48", UF: "AM"},
+            {LOJA: "49", UF: "AP"},
+            {LOJA: "50", UF: "MT"},
+            {LOJA: "51", UF: "RR"},
+            {LOJA: "52", UF: "MT"},
+            {LOJA: "54", UF: "RR"},
+            {LOJA: "55", UF: "PA1"},
+            {LOJA: "56", UF: "PA1"},
+            {LOJA: "57", UF: "PA1"},
+            {LOJA: "58", UF: "PA1"},
+            {LOJA: "59", UF: "PA1"},
+            {LOJA: "60", UF: "PA1"},
+            {LOJA: "61", UF: "PA2"},
+            {LOJA: "62", UF: "PA2"},
+            {LOJA: "63", UF: "PA1"},
+            {LOJA: "64", UF: "PA2"},
+            {LOJA: "65", UF: "PA2"},
+            {LOJA: "66", UF: "PA2"},
+            {LOJA: "67", UF: "PA2"},
+            {LOJA: "68", UF: "PA2"},
+            {LOJA: "69", UF: "PA2"},
+            {LOJA: "70", UF: "PA2"},
+            {LOJA: "71", UF: "PA2"},
+            {LOJA: "72", UF: "PA1"},
+            {LOJA: "73", UF: "PA2"},
+            {LOJA: "74", UF: "AM"},
+            {LOJA: "76", UF: "AP"},
+            {LOJA: "79", UF: "AP"},
+            {LOJA: "80", UF: "MA"},
+            {LOJA: "81", UF: "AM"},
+            {LOJA: "82", UF: "AM"},
+            {LOJA: "83", UF: "AM"},
+            {LOJA: "84", UF: "MT"},
+            {LOJA: "85", UF: "AM"},
+            {LOJA: "86", UF: "AM"},
+            {LOJA: "87", UF: "AM"},
+            {LOJA: "88", UF: "AM"},
+            {LOJA: "89", UF: "AM"},
+            {LOJA: "90", UF: "PA2"},
+            {LOJA: "91", UF: "MA"},
+            {LOJA: "92", UF: "AP"},
+            {LOJA: "96", UF: "RR"},
+            {LOJA: "97", UF: "MA"},
+            {LOJA: "39", UF: "PA1"},
+            {LOJA: "8", UF: "MT"},
+            {LOJA: "25", UF: "AP"}
+        )
+    Children:
+      - logHeroImg:
+          Control: Image@2.2.3
+          Properties:
+            Height: =400
+            Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20640%20400'%20preserveAspectRatio%3D'none'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%234F8CFF'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%234B3BB8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D'M0%200H640V356%20Q640%20400%20596%20400%20H44%20Q0%20400%200%20356%20Z'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'575'%20cy%3D'18'%20r%3D'130'%20fill%3D'%23FFFFFF'%20fill-opacity%3D'0.08'%2F%3E%3Ccircle%20cx%3D'640'%20cy%3D'150'%20r%3D'80'%20fill%3D'%23FFFFFF'%20fill-opacity%3D'0.06'%2F%3E%3Cpath%20d%3D'M-20%20330%20Q%20160%20270%20330%20320%20T%20680%20300'%20stroke%3D'%23FFFFFF'%20stroke-opacity%3D'0.10'%20stroke-width%3D'2'%20fill%3D'none'%2F%3E%3C%2Fsvg%3E"
+            ImagePosition: =ImagePosition.Fill
+            Width: =Parent.Width
+
+      - logLogo:
+          Control: Image@2.2.3
+          Properties:
+            Height: =56
+            Image: |-
+              ='Logo OPERACOES - BRANCO'
+            Width: =380
+            X: =130
+            Y: =64
+
+      - logTitulo:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =Color.White
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =46
+            PaddingLeft: =0
+            PaddingRight: =0
+            Size: =30
+            Text: ="Controle de Inventário"
+            Width: =640
+            X: =0
+            Y: =146
+
+      - logSub:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(255, 255, 255, 0.85)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            PaddingLeft: =0
+            PaddingRight: =0
+            Size: =15
+            Text: ="Contagem, separação e sobras por palete"
+            Width: =640
+            X: =0
+            Y: =194
+
+      - logCartao:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =RGBA(42, 55, 84, 1)
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =RGBA(21, 29, 48, 1)
+            Height: =470
+            RadiusBottomLeft: =30
+            RadiusBottomRight: =30
+            RadiusTopLeft: =30
+            RadiusTopRight: =30
+            Width: =592
+            X: =24
+            Y: =270
+          Children:
+            - logBarra1:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(79, 140, 255, 1)
+                  Height: =8
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  Width: =260
+                  X: =32
+                  Y: =32
+
+            - logBarra2:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =If(varLoginStep = 2, RGBA(79, 140, 255, 1), RGBA(30, 41, 66, 1))
+                  Height: =8
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  Width: =260
+                  X: =300
+                  Y: =32
+
+            - logPasso:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =24
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =12
+                  Text: ="Passo " & varLoginStep & " de 2"
+                  Width: =528
+                  X: =32
+                  Y: =52
+
+            - logPergunta:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(241, 245, 255, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =40
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =25
+                  Text: =If(varLoginStep = 1, "Como você se chama?", "Qual é a sua loja?")
+                  Width: =528
+                  X: =32
+                  Y: =80
+
+            - logExplica:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(148, 163, 196, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Normal
+                  Height: =26
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =14
+                  Text: =If(varLoginStep = 1, "Nome e sobrenome, do jeito que a equipe conhece.", "Os paletes e contagens ficam nesta loja.")
+                  Width: =528
+                  X: =32
+                  Y: =122
+
+            - logTxtNome:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  BorderColor: =RGBA(42, 55, 84, 1)
+                  BorderThickness: =1
+                  Color: =RGBA(241, 245, 255, 1)
+                  Default: =First(colLogLembrar).Nome
+                  Fill: =RGBA(30, 41, 66, 1)
+                  FocusedBorderColor: =RGBA(79, 140, 255, 1)
+                  FocusedBorderThickness: =2
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =76
+                  HintText: |-
+                    ="Ex.: Maria Souza"
+                  HoverBorderColor: =RGBA(79, 140, 255, 1)
+                  HoverFill: =RGBA(30, 41, 66, 1)
+                  PaddingLeft: =64
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Size: =20
+                  Visible: =varLoginStep = 1
+                  Width: =528
+                  X: =32
+                  Y: =172
+
+            - logIcoNome:
+                Control: Image@2.2.3
+                Properties:
+                  Height: =28
+                  Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2394A3C4'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'12'%20cy%3D'8'%20r%3D'4'%2F%3E%3Cpath%20d%3D'M4%2021a8%208%200%200%201%2016%200'%2F%3E%3C%2Fsvg%3E"
+                  Visible: =varLoginStep = 1
+                  Width: =28
+                  X: =52
+                  Y: =196
+
+            - logCaixaLoja:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =RGBA(42, 55, 84, 1)
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(30, 41, 66, 1)
+                  Height: =76
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Visible: =varLoginStep = 2
+                  Width: =528
+                  X: =32
+                  Y: =172
+                Children:
+                  - logIcoLoja:
+                      Control: Image@2.2.3
+                      Properties:
+                        Height: =28
+                        Image: ="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2394A3C4'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M4%2010v10h16V10'%2F%3E%3Cpath%20d%3D'M2.5%2010%205%204h14l2.5%206z'%2F%3E%3Cpath%20d%3D'M10%2020v-5h4v5'%2F%3E%3C%2Fsvg%3E"
+                        Visible: =true
+                        Width: =28
+                        X: =20
+                        Y: =24
+
+                  - logDdLoja:
+                      Control: Classic/DropDown@2.3.1
+                      Properties:
+                        BorderThickness: =0
+                        ChevronBackground: =RGBA(0, 0, 0, 0)
+                        ChevronFill: =RGBA(241, 245, 255, 1)
+                        ChevronHoverBackground: =RGBA(0, 0, 0, 0)
+                        ChevronHoverFill: =RGBA(79, 140, 255, 1)
+                        Color: =RGBA(241, 245, 255, 1)
+                        Default: =First(colLogLembrar).Loja
+                        Fill: =RGBA(0, 0, 0, 0)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =74
+                        HoverFill: =RGBA(42, 55, 84, 1)
+                        Items: =SortByColumns(DIM_FILIAL, "FILIAL", SortOrder.Ascending)
+                        Items.Value: =FILIAL
+                        PressedColor: =RGBA(241, 245, 255, 1)
+                        PressedFill: =RGBA(42, 55, 84, 1)
+                        SelectionColor: =Color.White
+                        SelectionFill: =RGBA(79, 140, 255, 1)
+                        Size: =20
+                        Width: =460
+                        X: =60
+                        Y: =1
+
+            - logNomeOk:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(34, 197, 139, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =26
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Size: =13
+                  Text: ="Entrando como " & varNomeUsuario
+                  Visible: =varLoginStep = 2
+                  Width: =528
+                  X: =32
+                  Y: =258
+
+            - logVoltar:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =RGBA(42, 55, 84, 1)
+                  BorderThickness: =1
+                  Color: =RGBA(241, 245, 255, 1)
+                  DisabledColor: =RGBA(241, 245, 255, 0.45)
+                  DisabledFill: =RGBA(30, 41, 66, 1)
+                  Fill: =RGBA(30, 41, 66, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =76
+                  HoverColor: =RGBA(241, 245, 255, 1)
+                  HoverFill: =ColorFade(RGBA(30, 41, 66, 1), 8%)
+                  OnSelect: =Set(varLoginStep, 1)
+                  PressedColor: =RGBA(241, 245, 255, 1)
+                  PressedFill: =ColorFade(RGBA(30, 41, 66, 1), -14%)
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Size: =17
+                  Text: ="Voltar"
+                  Visible: =varLoginStep = 2
+                  Width: =160
+                  X: =32
+                  Y: =360
+
+            - logContinuar:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =Color.White
+                  DisabledColor: =RGBA(241, 245, 255, 0.45)
+                  DisabledFill: =RGBA(30, 41, 66, 1)
+                  Fill: =RGBA(79, 140, 255, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =76
+                  HoverColor: =Color.White
+                  HoverFill: =ColorFade(RGBA(79, 140, 255, 1), 8%)
+                  OnSelect: |-
+                    =If(
+                        varLoginStep = 1,
+                        If(
+                            CountRows(Split(Trim(logTxtNome.Text), " ")) < 2,
+                            Notify("Digite seu nome e sobrenome para continuar", NotificationType.Error),
+                            Set(varNomeUsuario, Proper(Trim(logTxtNome.Text)));
+                            Set(varLoginStep, 2)
+                        ),
+                        If(
+                            IsBlank(logDdLoja.Selected.FILIAL),
+                            Notify("Selecione sua loja para entrar", NotificationType.Error),
+                            Set(varLojaSelecionada, First(Filter(DIM_FILIAL, FILIAL = logDdLoja.Selected.FILIAL)));
+                            ClearCollect(colLogLembrar, {Nome: varNomeUsuario, Loja: Text(logDdLoja.Selected.FILIAL)});
+                            IfError(SaveData(colLogLembrar, "mobLogin"), Blank());
+                            Navigate(Pagina_Home, ScreenTransition.Fade)
+                        )
+                    )
+                  PressedColor: =Color.White
+                  PressedFill: =ColorFade(RGBA(79, 140, 255, 1), -14%)
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Size: =19
+                  Text: =If(varLoginStep = 2, "Entrar", "Continuar")
+                  Width: =If(varLoginStep = 2, 352, 528)
+                  X: =If(varLoginStep = 2, 208, 32)
+                  Y: =360
+
+      - logRodape:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(148, 163, 196, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            PaddingLeft: =0
+            PaddingRight: =0
+            Size: =12
+            Text: ="Setor de Operações · Grupo PMZ  ·  atualizado em 04/12/2026"
+            Width: =640
+            X: =0
+            Y: =Parent.Height - 56
