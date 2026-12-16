@@ -11,7 +11,9 @@ Screens:
         IfError(
             ClearCollect(colHomHoje, Filter(InvPaletes, Usuario = Proper(Trim(varNomeUsuario)), DataHoraInicio >= Today())),
             Clear(colHomHoje)
-        )
+        );
+        // caixotes de sobra abertos (em conferência) nesta loja
+        Set(varHomCxAbertos, IfError(CountRows(Filter(InvPaletes, Processo = "SOBRA_CD", Loja = Text(varLojaSelecionada.FILIAL), StatusPalete = "EM_CONFERENCIA")), 0))
     Children:
       - homHeroImg:
           Control: Image@2.2.3
@@ -712,7 +714,7 @@ Screens:
                   PaddingRight: =0
                   Size: =20
                   Text: ="Caixotes de sobra"
-                  Width: =300
+                  Width: =226
                   X: =124
                   Y: =22
 
@@ -726,7 +728,7 @@ Screens:
                   PaddingLeft: =0
                   PaddingRight: =0
                   Size: =13
-                  Text: ="Novo caixote com número automático e bipagem das peças."
+                  Text: ="Abra, salve e continue o caixote em qualquer celular até encher."
                   VerticalAlign: =VerticalAlign.Top
                   Width: =400
                   X: =124
@@ -753,8 +755,8 @@ Screens:
                   RadiusBottomRight: =17
                   RadiusTopLeft: =17
                   RadiusTopRight: =17
-                  Width: =76
-                  X: =340
+                  Width: =If(varHomCxAbertos > 0, 120, 76)
+                  X: =356
                   Y: =24
                 Children:
                   - homOpSobNovoTxt:
@@ -768,8 +770,8 @@ Screens:
                         PaddingLeft: =0
                         PaddingRight: =0
                         Size: =13
-                        Text: ="NOVO"
-                        Width: =76
+                        Text: =If(varHomCxAbertos > 0, varHomCxAbertos & If(varHomCxAbertos = 1, " aberto", " abertos"), "NOVO")
+                        Width: =Parent.Width
                         X: =0
                         Y: =0
 
