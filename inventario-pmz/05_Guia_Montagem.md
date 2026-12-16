@@ -34,6 +34,7 @@ O palete fica ARRUMADO quando todos os itens estão arrumados ou "não achei".
 | `15_colunas_apuracao.js` | Acrescenta as colunas da apuração nas 2 listas (Console do navegador). |
 | `16_fluxograma_caixotes.png` / `.html` | Fluxograma do processo dos caixotes. |
 | `17_etiquetas_caixote.html` | Gera e imprime as etiquetas `CX-28-0001` com código de barras. |
+| `18_colunas_caixote_aberto.js` | Acrescenta `ConferenteAtual`, `ConferenteDispositivo` e `ConferenteAtualEm` em `InvPaletes` (Console do navegador). |
 
 ## Caixotes de sobra (v5, 07/12/2026; envio para loja e número automático em 15/12/2026)
 
@@ -44,7 +45,7 @@ viram campos da apuração.
 grava o caixote na hora como `EM_CONFERENCIA` (número reservado) e mostra o código. `ChaveCaixote` (`SOBRA_CD|CD|número`) é única:
 se 2 celulares pegarem o mesmo número, o segundo falha e tenta o seguinte (até 3 vezes). Descartar o caixote deixa `DESCARTADO` (o número não volta).
 A etiqueta é impressa depois, em `17_etiquetas_caixote.html` (também em Documentos > Caixotes de sobra no site), com o número que o app deu.
-Bipar uma etiqueta CX-... não abre caixote. A gestão não mostra `EM_CONFERENCIA` nem `DESCARTADO`. Os itens ficam no celular até fechar (só o mesmo celular continua).
+Bipar uma etiqueta CX-... reabre um caixote ainda aberto (`EM_CONFERENCIA`); ver "Caixote aberto, retomar e caixote cheio" abaixo. A gestão não mostra `EM_CONFERENCIA` nem `DESCARTADO`. Os itens são gravados no SharePoint a cada bipagem, então qualquer celular da loja continua o caixote.
 
 | Etapa do caixote | `StatusPalete` | Quando |
 |---|---|---|
@@ -84,6 +85,39 @@ A etapa do caixote é calculada pelos itens; ninguém digita. Item: `LISTADO` > 
 
 **Tela responsiva:** 1100 ou mais, menu completo; 700 a 1099, menu só com ícones; menos de 900, o quadro vira lista;
 menos de 700, sem menu lateral. Larguras e alturas mínimas = 0.
+
+## Caixote aberto, retomar e caixote cheio (16/12/2026)
+
+Antes o caixote só existia no celular até fechar. Agora ele fica **aberto no SharePoint** e qualquer conferente da loja continua de onde parou.
+
+**O que muda para o conferente:**
+1. **Novo caixote** e bipa. Cada bip é salvo no SharePoint em segundo plano, a cada ~3 s. O indicador mostra "✓ salvo" ou "⟳ N pendentes". Sem internet, os bips ficam no celular e sobem sozinhos quando a conexão volta.
+2. **Salvar e sair:** o caixote continua aberto (`EM_CONFERENCIA`), livre para qualquer celular.
+3. **Retomar:** qualquer conferente da loja abre o caixote tocando nele em "Caixotes abertos" ou bipando a etiqueta CX.
+4. **Caixote cheio:** manda o caixote para a gestão (`LISTADO` / A apurar) e oferece abrir o próximo caixote.
+
+**Dois celulares:** se outra pessoa está com o caixote aberto (bip nos últimos 10 min), o app pergunta "Assumir?". O celular que perdeu o caixote mostra uma faixa vermelha e para de gravar.
+
+**Por que sem Power Automate:** gravar direto na lista (Patch) leva 1 a 5 s e é mais rápido que chamar um fluxo. Só a consulta de produto continua no fluxo `ConsultaFORN_PROD`.
+
+**Situação dos itens:** enquanto o caixote está aberto, os itens ficam com `StatusItem` = `EM_CONFERENCIA`. No "Caixote cheio" viram `LISTADO`. **Descartar** agora também apaga os itens já gravados.
+
+**Colunas novas em `InvPaletes`** (script `18_colunas_caixote_aberto.js`): `ConferenteAtual`, `ConferenteDispositivo`, `ConferenteAtualEm`.
+
+**Home:** o cartão "Caixotes de sobra" mostra "N abertos".
+
+**Para montar (nesta ordem):**
+1. Faça uma cópia do app de bipagem.
+2. Rode `18_colunas_caixote_aberto.js` no Console do site (igual ao Passo 1).
+3. Bipagem: Dados > atualizar `InvPaletes` e `InvPaleteItens`.
+4. Apague e cole `Pagina_Sobras_Palete` (14) e `Pagina_Home` (11).
+5. Gestão: Dados > atualizar `InvPaletes` (nada mais muda). Verificar: as telas e filtros da gestão (por produto/EAN e produtividade) devem ignorar itens cujo caixote está `EM_CONFERENCIA`.
+6. Testes: dois celulares no mesmo caixote; modo avião enquanto bipa; Salvar e sair e reabrir em outro celular; Caixote cheio e depois próximo caixote.
+
+**Pontos para conferir no Studio:**
+- Versão do controle Timer (`Timer@2.1.0`). Se o Studio recusar, insira um Timer, copie e veja a versão.
+- O YAML das telas 11 e 14 foi editado direto. Se rodar `09_gerar_telas_celular.ps1` de novo, ele sobrescreve essas mudanças (o ps1 também precisa ser atualizado).
+
 ## Passo 1: criar as listas (5 min)
 
 1. Abra https://pmz365.sharepoint.com/sites/inventario logado.
@@ -161,7 +195,7 @@ contador − / + em cápsula e pop-ups centrais. Ícones são SVG embutidos (nã
 | `12_mob_Pagina_inventario.yaml` | Inventário Loja: locação L…, produto, estoque do sistema com barra | azul | `TB_INVENTARIO_LOJAS` + `INVENTARIO_GERAL` (igual antes) |
 | `13_mob_Pagina_inventario_CD.yaml` | Inventário CD | violeta | idem |
 | `01_mob_scrSeparacaoCD.yaml` | Separação CD por palete | coral | `InvPaletes` / `InvPaleteItens` (`SEPARACAO_CD`) + e-mail |
-| `14_mob_Pagina_Sobras_Palete.yaml` | **Sobras por palete (nova)** | âmbar | `InvPaletes` / `InvPaleteItens` (`SOBRA_CD`, tipo `SOBRA`), sem e-mail |
+| `14_mob_Pagina_Sobras_Palete.yaml` | **Sobras por palete (nova)** | âmbar | `InvPaletes` / `InvPaleteItens` (`SOBRA_CD`, tipo `SOBRA`), sem e-mail; caixote aberto, retomável e "Caixote cheio" (16/12) |
 
 Montagem: faça uma cópia do app; apague as 5 telas antigas; cole na ordem 10, 11, 12, 13, 01, 14
 (clique direito em Telas > Colar). Os nomes de tela são os mesmos, então nada mais muda. Adicione as listas
